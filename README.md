@@ -1,0 +1,35 @@
+# The volume gap in loop quantum gravity at vertices with four to seven edges
+
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.0: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+
+In loop quantum gravity the volume of a region of space can take only certain values. Is there a smallest one above zero? The [first paper](https://github.com/arhancanli/quantavane-volume-gap) (version 2.0, proved in Lean 4)
+showed: not for the volume operator of Ashtekar and Lewandowski, because of certain vertices with five edges. This paper asks which vertices have a gap and which do not.
+
+**Results.** All for gauge invariant vertices, over all spins from ½ on.
+
+- **Five, six or seven edges in general position, not all pointing into one half of space:** there is no smallest non-zero eigenvalue.
+- **Four edges:** every non-zero eigenvalue of J₁·(J₂×J₃) is at least (2 j_max + 3)/(48√2) in modulus, for all spins.
+- **All edges in one half of space:** decided except for nine classes of signs.
+
+| edges | classes of signs | zero | gap | no gap | undecided |
+|---|---|---|---|---|---|
+| 5 | 4 | 1 | 1 | 1 | 1 |
+| 6 | 31 | 1 | 2 | 25 | 3 |
+| 7 | 365 | 1 | 3 | 356 | 5 |
+
+**What stays open.** The nine undecided classes (5.2; 6.7, 6.9, 6.14; 7.11, 7.16, 7.20, 7.30, 7.81) depend on two questions: the five-edge class (2,2,2,0) when the edge common to its signs has spin 3/2 or more (for spin ½ and 1 a gap is proved),
+and the cubic vertex, which is shown to be equivalent to class 6.14. The numbers suggest a gap in both. Eight and more edges are open too, except that both kinds of vertices exist for every number of edges from five on.
+
+**What was known.** Brunnemann and Rideout ([arXiv 0706.0469](https://arxiv.org/abs/0706.0469), [0706.0382](https://arxiv.org/abs/0706.0382), 2007) found the gap at four edges, with a bound in leading order in the largest spin; new here is a bound for all spins.
+For five to seven edges and the cubic vertex they have numerical results, corrected and extended in [1003.2348](https://arxiv.org/abs/1003.2348). We found no earlier proof for five or more edges. If you know one, please open an issue and it will be credited.
+
+## Programs
+The lists of classes and the 374 families of spins without a gap are finite computations in exact arithmetic, done twice with separately written code. `programs/README.txt` says how to run them; each ends with `ALL CHECKS PASSED`. The list for seven edges is in `programs/data/table_seven_edges.txt`.
+The proofs of this paper are not formalised in Lean.
+
+## Use of AI
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
+Nobody outside the project has checked it yet.
+
+## Licence
+Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).

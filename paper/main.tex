@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\J}{\mathbf J}\newcommand{\Sv}{\mathbf S}\newcommand{\Lv}{\mathbf L}\newcommand{\K}{\mathbf K}\newcommand{\M}{\mathbf M}
+\newcommand{\A}{\mathbf A}\newcommand{\B}{\mathbf B}\newcommand{\Cv}{\mathbf C}\newcommand{\Nv}{\mathbf N}\newcommand{\W}{\mathbf W}
+\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Inv}{\operatorname{Inv}}\newcommand{\HS}{\mathrm{HS}}\newcommand{\jm}{j_{\max}}
+\title{The volume gap in loop quantum gravity\\ at vertices with four to seven edges}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle\sloppy
+
+\begin{abstract}
+Does the volume operator of loop quantum gravity have a smallest non-zero eigenvalue? For the Ashtekar--Lewandowski operator the answer depends on the directions in which the edges leave a vertex. We prove: for gauge invariant vertices with five, six or
+seven edges in general position whose tangents do not lie in a half-space, the operator has no smallest non-zero eigenvalue over all spins. For four edges we give a lower bound valid for all spins, which makes uniform the gap found by Brunnemann and Rideout in 2007.
+For tangents in a half-space all sign classes at five to seven edges are decided except those that depend on two open cases: the five-edge class $(2,2,2,0)$ when its common spin is at least $\frac32$, and the cubic vertex, which we show to be unitarily equivalent to a class in general
+position. The undecided classes are one at five edges, three (of 31) at six and five (of 365) at seven. For every number of edges from five on there are vertices in general position with a gap and others without one.
+\end{abstract}
+
+\section{Introduction}
+\textbf{The operator.} In loop quantum gravity a state of the geometry of space is a graph embedded in space, with a spin $j\ge\frac12$ on each edge and an invariant vector, an intertwiner, at each vertex. The volume of a region is a sum of contributions of its vertices, and the contribution of a
+vertex is a finite Hermitian matrix acting on its intertwiners. The matrix of Ashtekar and Lewandowski \cite{AL} depends on the way the edges leave the vertex only through signs: for each three edges, the orientation of their three tangents.
+
+\textbf{The question.} If the non-zero eigenvalues stay away from zero over all spins, the vertex has a \emph{gap}: a smallest possible non-zero volume. In the first paper \cite{P1} we proved that there is no gap at five-valent vertices in general position whose tangents do not lie in a half-space.
+So the operator as a whole has no gap. Here we ask at which vertices there is one.
+
+\textbf{What was known.} Brunnemann and Rideout \cite{BR1,BR2} computed the spectrum for all spins up to a cut-off at vertices with up to seven edges. For four edges they state the existence of a gap for arbitrary gauge invariant vertices \cite{BR1} and derive a lower bound in leading order in the largest spin $\jm$, under
+assumptions on how the spins grow with $\jm$ \cite[Section 7.4, (7.57)]{BR2}. The gap at four edges is theirs; what we add is a bound for all spins. For five and more edges all their results are numerical. In \cite{BR3} they describe the signs as oriented matroids, correct part of the earlier numbers, and find that
+at six edges the smallest non-zero eigenvalue grows with $\jm$ for some classes of signs, stays constant for others and falls for others; that it grows at the cubic vertex ($\jm\le5$); and that at seven edges it grows for no class. Earlier numerical evidence for the gap at four edges is in \cite{BT}. Semiclassical (Bohr--Sommerfeld) arguments for
+four edges are in \cite{BH1,BH2}, and a recent review \cite{Rev} describes the situation above four edges as numerical only. We found no proof for five or more edges in the literature. We have not opened the papers of De Pietri \cite{DP}, of Giesel and Thiemann \cite{GT} and of L\'evy-Leblond and L\'evy-Nahas \cite{LL}, which treat the same or
+closely related operators.
+
+\textbf{What is new.} (i) No gap at five, six and seven edges outside a half-space, with explicit spins for each class of signs. (ii) A gap for four edges with an explicit bound uniform in all spins. (iii) For tangents in a half-space a decision for all classes but the nine named below. (iv) The equivalence of the cubic vertex
+with one of the undecided classes, by an explicit unitary operator. (v) The gap in the open classes for some infinite families of spins.
+
+\textbf{What is not claimed.} The list is not complete: the class $5.2$ at five edges, $6.7$, $6.9$, $6.14$ at six, $7.11$, $7.16$, $7.20$, $7.30$, $7.81$ at seven (names as in Section 2), and the cubic vertex are undecided. Nothing is said about eight or more edges beyond Corollary \ref{all}, about vertices that are not in general position (except the cubic one),
+about other volume operators \cite{RS}, or about states that solve the dynamics. All vertices are gauge invariant with all spins at least $\frac12$.
+
+\section{Setting and results}
+A vertex with outgoing edges $e_1,\dots,e_N$, spins $j_I\ge\frac12$ and tangents $\dot e_I$ has the signs $\epsilon(IJK)=\sgn\det(\dot e_I,\dot e_J,\dot e_K)$. It is \emph{in general position} if no sign is $0$. On the invariants $\Inv(j_1,\dots,j_N)$, where $\sum_I\J_I=0$, put
+\[Q=\sum_{I<J<K}\epsilon(IJK)\,\J_I\cdot(\J_J\times\J_K).\]
+The volume is $V=2\ell_P^3\sqrt{|Z|}\sqrt{|Q|}$ in the conventions of \cite{BR2}, see \cite{P1}. We say that a vertex \emph{has a gap} if the non-zero eigenvalues of $Q$, for all choices of the spins together, are bounded away from $0$, and that it \emph{has no gap} if there are non-zero ones arbitrarily close to $0$. Put
+\[\tau(IJKL)=\epsilon(IJK)-\epsilon(IJL)+\epsilon(IKL)-\epsilon(JKL),\]
+extended to an alternating function of four edges; its values are $0,\pm2,\pm4$ in general position. Eliminating one edge $L$ by $\sum_I\J_I=0$ gives
+\begin{equation}\label{elim}Q=\sum_{I<J<K,\ \ne L}\tau(IJKL)\,\J_I\cdot(\J_J\times\J_K),\end{equation}
+so $Q$ depends on the vertex only through $\tau$. (Terms with a repeated index are multiples of $i\,\J_I\cdot\J_J$ and cancel in pairs.) A change of numbering permutes the spins, and a global sign changes $Q$ to $-Q$; neither affects the question. A \textbf{class} is an orbit of $\tau$ under numberings and the global sign.
+Different sign vectors $\epsilon$ can have the same $\tau$, so there are slightly fewer classes than orbits of sign vectors. We number the classes at $N$ edges $N.0,N.1,\dots$; Table \ref{tab6} lists those at six edges, the file \texttt{programs/data/table\_seven\_edges.txt} those at seven. At five edges, in the notation of \cite{P1},
+$5.0,\dots,5.3$ are $\sigma=(0,0,0,0),(2,0,0,0),(2,2,2,0),(4,2,2,0)$.
+
+\begin{theorem}\label{main} Let $N$ be $5$, $6$ or $7$. At every $N$-valent vertex in general position whose tangents do not lie in a closed half-space the volume operator has no gap: over all spins there are non-zero eigenvalues arbitrarily close to $0$.
+\end{theorem}
+
+\begin{theorem}\label{count} The numbers of classes in general position are
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{ccccccccl}
+edges & sign vectors & orbits & classes & $Q=0$ & gap & no gap & \multicolumn{2}{l}{undecided}\\\hline
+5 & 384 & 4 & 4 & 1 & 1 & 1 & 1 & $5.2$\\
+6 & 23808 & 32 & 31 & 1 & 2 & 25 & 3 & $6.7,\,6.9,\,6.14$\\
+7 & 3486720 & 381 & 365 & 1 & 3 & 356 & 5 & $7.11,\,7.16,\,7.20,\,7.30,\,7.81$
+\end{tabular}\end{center}
+Each of $6.7,6.9,7.11,7.16,7.20,7.30$ has a gap if and only if $5.2$ has one. $6.14$ has a gap if and only if the cubic vertex has one, and $7.81$ if and only if both $5.2$ and the cubic vertex have one. The undecided classes have tangents in a half-space.
+\end{theorem}
+The numbers of sign vectors agree with \cite{BR2}. In \cite{BR3} the orbits are counted under numbering alone, without the global sign; this gives $4$, $41$ and $706$. The $39$ and $673$ $\sigma$-configurations listed there are the different vectors $\sigma$ of one chosen representative of each orbit; some of these still differ only by a numbering.
+
+\begin{theorem}[four edges]\label{four} Let $T=\dim\Inv(j_1,\dots,j_4)\ge2$, $L=\min(j_1+j_2,j_3+j_4)+1$, $H_m=1+\frac12+\dots+\frac1m$. Every non-zero eigenvalue $\lambda$ of $\J_1\cdot(\J_2\times\J_3)$ satisfies
+\[|\lambda|\ \ge\ \frac{L\,T}{32\sqrt2\,H_{T-1}}\ \ge\ \frac L{16\sqrt2}\qquad\text{and}\qquad|\lambda|\ \ge\ \frac{2\jm+3}{48\sqrt2}.\]
+\end{theorem}
+At a four-valent vertex $Q=\pm2$ or $\pm4$ times this operator, or $0$. The last bound grows linearly in $\jm$, like the leading-order bound of \cite{BR2}, whose constant is about $8.5$ times larger, and like the true minimum, which for each $\jm\le9$ is $\frac12\sqrt{\jm(\jm+1)}$.
+
+\begin{theorem}[class 5.2]\label{half} In class $5.2$ let the common edge, the one contained in all four $4$-sets with $\tau\ne0$, have spin $J$. If $J=\frac12$, every non-zero eigenvalue of $Q$ has modulus at least $0.36$. If $J=1$, at least $\frac14$. The other four spins are arbitrary.
+\end{theorem}
+
+\begin{theorem}[cubic vertex]\label{cub} Let $k$ be the total spin of the three edges of the cubic vertex with tangents $e_x,e_y,e_z$. Conjugation with $(-1)^k$ turns the operator $Q$ of the cubic vertex into that of a vertex of class $6.14$ with the same spins. If the spins are $\frac12,\frac12$ on one axis and $j,j$ and $j',j'$ on the
+others, every non-zero eigenvalue has modulus at least $\sqrt{3n/(2\pi^2)}$, $n=\min(2j,2j')+1$.
+\end{theorem}
+
+\begin{corollary}[every number of edges]\label{all} For every $N\ge4$ there is an $N$-valent vertex in general position with $Q\ne0$ and a gap, and for every $N\ge5$ there is one with no gap.\end{corollary}
+
+\section{Tools}
+\begin{lemma}[merging]\label{merge} Let $A$ be a set of edges with $\tau(a,b,\cdot,\cdot)=0$ for $a,b\in A$ and $\tau(a,I,J,K)=\tau(b,I,J,K)$ for $a,b\in A$ and $I,J,K\notin A$. Then $Q$ is the operator of the vertex in which $A$ is replaced by one edge with angular momentum $\J_A=\sum_{a\in A}\J_a$, and it commutes with $\J_A^2$.
+Its spectrum is the union, over the total spins $j_A$ that occur, of the spectra of the smaller vertex; $j_A=0$ means that the edge is absent. Every value $j_A\ge\frac12$ occurs for suitable spins on $A$.\end{lemma}
+\begin{proof} Use \eqref{elim} with an edge $L\notin A$ and collect terms. For the last claim take spins $\frac12$ on all but one edge of $A$ and $j_A+\frac{|A|-1}2$ on the last.\end{proof}
+
+\begin{lemma}[matrix elements]\label{mel} Let four spins $p,q,u,r$ have total spin $0$ and let $|l\rangle$ be the state in which $p,q$ (hence $u,r$) couple to $l$. Then $\J_p\cdot(\J_q\times\J_u)$ has zero diagonal and connects only $l-1$ and $l$, with modulus
+\begin{equation}\label{me} m(l;pq|ur)=\frac14\sqrt{\frac{[(p+q+1)^2-l^2]\,[l^2-(p-q)^2]\,[(u+r+1)^2-l^2]\,[l^2-(u-r)^2]}{4l^2-1}} .\end{equation}
+\end{lemma}
+\begin{proof} (These elements are known, see \cite{BT}; we include a derivation.) Let $\Lv=\J_p+\J_q$, $\Nv=\J_p-\J_q$, $\M=\J_u-\J_r$. From $\Lv\times\Nv=i\Nv-2\J_p\times\J_q$ and $[\Lv^2,\Nv]=-2\Nv-2i\,\Lv\times\Nv$ we get
+\begin{equation}\label{comm}\J_p\times\J_q=-\tfrac i4[\Lv^2,\Nv].\end{equation}
+So the operator $(\J_p\times\J_q)\cdot\J_u$ is $-\frac i4[\Lv^2,\Nv\cdot\J_u]$, which has zero diagonal and between $l-1$ and $l$ the modulus $\frac l2|\langle l-1|\Nv\cdot\J_u|l\rangle|$. Since $\J_u=\frac12(\M-\Lv)$ and $\Nv\cdot\Lv$ commutes with $\Lv^2$, this is $\frac l4|\langle l-1|\Nv\cdot\M|l\rangle|$.
+$\Nv$ is a vector operator, so it changes $l$ by at most $1$. Let $P_l$ be the projection to $l$ in $p\otimes q$ and $\nu^\pm,\nu^0$ the numbers with $\sum_aP_lN_aP_{l'}N_aP_l=\nu P_l$ for $l'=l\pm1,l$. With $\alpha=\Nv^2=2p(p+1)+2q(q+1)-l(l+1)$, $\beta=\Lv\cdot\Nv=p(p+1)-q(q+1)$ and $\Nv\times\Nv=i\Lv$,
+\[\nu^-+\nu^0+\nu^+=\alpha,\qquad\nu^0=\frac{\beta^2}{l(l+1)},\qquad-2l\,\nu^-+2(l+1)\,\nu^+=\Nv\cdot[\Lv^2,\Nv]=2\alpha-2l(l+1),\]
+and hence $l(2l+1)\,\nu^-=[(p+q+1)^2-l^2]\,[l^2-(p-q)^2]$. Let $\mu^-$ be the same number for $u,r$. By Schur's lemma $P_{l-1}N_aP_l=\sqrt{\nu^-}\,U_a$ with $\sum_aU_a^\dagger U_a=1$, up to a phase, and in the total spin $0$ state this gives
+$|\langle l-1|\Nv\cdot\M|l\rangle|=\sqrt{\nu^-\mu^-}\,\operatorname{tr}(\sum_aU_a^\dagger U_a)/\sqrt{(2l+1)(2l-1)}=\sqrt{\nu^-\mu^-(2l+1)/(2l-1)}$. Insert.\end{proof}
+
+\textbf{Paths.} Let $H$ be the Hermitian matrix of a path with $2p$ nodes, with zero diagonal and bonds of moduli $\beta_1,\dots,\beta_{2p-1}>0$. Its eigenvalues are $\pm$ the singular values of a bidiagonal matrix $B$ with diagonal $\beta_1,\beta_3,\dots,\beta_{2p-1}$, and
+\begin{equation}\label{inv}|(B^{-1})_{ik}|=\frac1{\beta_{2k-1}}\prod_{m=i}^{k-1}\frac{\beta_{2m}}{\beta_{2m-1}}\quad(i\le k),\qquad(B^{-1})_{ik}=0\quad(i>k).\end{equation}
+For a path with $2p+1$ nodes $B$ is a $p\times(p+1)$ matrix. Deleting the column of any node of odd number does not increase the smallest singular value, so the smallest non-zero eigenvalue is at least the smallest one of the remaining one or two paths, which have an even number of nodes.
+
+\begin{lemma}\label{lc} Let $\beta_{2m-1}=b_{2m-1}$ and $\beta_{2m}\le b_{2m}$, where $b_1,\dots,b_{2p-1}$ is a log-concave sequence with $b_{2m}/b_{2m-1}\le r_1$, $b_{2m}/b_{2m+1}\le r_2$, $r_1r_2\ge1$. Then $\|B^{-1}\|\le\sqrt{r_1r_2}\,\sum_kb_{2k-1}^{-1}$.\end{lemma}
+\begin{proof} Log-concavity gives $(b_{2m}/b_{2m-1})^2\le b_{2m}/b_{2m-2}$. Use this in \eqref{inv} for $m>i$. For $i<k$ the entry is at most
+$\frac1{b_{2k-1}}\frac{b_{2i}}{b_{2i-1}}\sqrt{b_{2k-2}/b_{2i}}\le\sqrt{r_1r_2}\,(b_{2i-1}b_{2k-1})^{-1/2}$. A matrix with entries of modulus at most $c\,u_iu_k$ has norm at most $c\sum_iu_i^2$.\end{proof}
+
+\begin{lemma}[two large spins]\label{red} Let $P,L$ be two edges. Let the others, the \emph{small} ones, have total angular momentum $\Sv$ and sum of spins $s$. Let $j_P=x\ge s$ and $j_L=x+d$ with $|d|\le s$ and $2x+d+s$ an integer. Then $\Inv$ is isomorphic to the space $U_d$ of vectors of weight $d$ in the tensor product of the small spins, and $Q$ becomes
+\[x\,W_z-\tfrac12W^-S^++q_3,\qquad\W=\sum_{I<J}\tau(IJPL)\,\J_I\times\J_J,\quad q_3=\sum_{I<J<K}\tau(IJKL)\,\J_I\cdot(\J_J\times\J_K),\]
+with sums over small edges and $W^-=W_x-iW_y$. In the basis of the vectors $\prod_I(J_I^-)^{k_I}|j_I,j_I\rangle$ this is $i$ times a rational matrix that is linear in $x$.\end{lemma}
+\begin{proof} Coupling to $j_L$ identifies $\Inv$ with the vectors $\Psi$ of weight $j_L$ in $(\text{small})\otimes j_P$ with $(S^++J_P^+)\Psi=0$, and $Q$ with $q_3+\W\cdot\J_P$. Write $\Psi=\sum_{k\ge0}v_k\otimes|x,x-k\rangle$ and $c_k=\sqrt{k(2x+1-k)}$. The condition is $v_{k+1}=-S^+v_k/c_{k+1}$ for $k<2x$ and $S^+v_{2x}=0$. The
+last equation holds because its weight $d+2x+1$ exceeds $s$. So $\Psi\mapsto v_0\in U_d$ is an isomorphism, and the $k=0$ component of $(q_3+\W\cdot\J_P)\Psi$ is $q_3v_0+xW_zv_0+\frac12W^-c_1v_1$.\end{proof}
+
+\begin{lemma}[criterion]\label{crit} Let a family of spins depend on $x$, let $\Inv$ have fixed dimension $D$ and $Q=iR(x)$, where $R$ is rational in a fixed basis with entries polynomial in $x$. Write $\det(t-R)=\sum_kc_k(x)t^k$ and let $k_0$ be the least $k$ with $c_k\not\equiv0$. If $\deg c_{k_0}<\deg c_{k_0+2}$, the smallest non-zero $|\lambda|$ tends to $0$ as
+$x\to\infty$; for large $x$, $\lambda_{\min}^2\le\frac{D-k_0}2\,c_{k_0}/c_{k_0+2}$.\end{lemma}
+\begin{proof} $Q$ is Hermitian and $R$ is real, so $\det(t-R)=t^{k_0}\prod_i(t^2+\lambda_i^2)$ with $\lambda_i\ne0$ whenever $c_{k_0}(x)\ne0$, and $c_{k_0+2}/c_{k_0}=\sum_i\lambda_i^{-2}\le\frac{D-k_0}2\,\lambda_{\min}^{-2}$.\end{proof}
+
+\section{Four edges: proof of Theorem \ref{four}}
+Put $l_0=\max(|j_1-j_2|,|j_3-j_4|)$. The states are $l=l_0,\dots,L-1$, so $T=L-l_0$, and the operator is a path with bonds $b_l=m(l;j_1j_2|j_3j_4)$, $l_0<l<L$. Write $s_1=j_1+j_2+1$, $s_2=j_3+j_4+1$ and $d_1,d_2$ for the differences; $s_i\ge L$, $|d_i|\le l_0$.
+
+\emph{Log-concavity.} Let $l-1>l_0$; then $l\ge2$. The factors $s_i^2-l^2=(s_i-l)(s_i+l)$ are log-concave in $l$. For $P=(l-d)^2$, $R=(l+d)^2$ we have $\frac{(l^2-d^2)^2}{((l-1)^2-d^2)((l+1)^2-d^2)}=\frac{PR}{(P-1)(R-1)}\ge\bigl(\frac{l^2}{l^2-1}\bigr)^2$, because $-\log(1-y^{-2})$ is
+convex and $\sqrt P+\sqrt R=2l$. The denominators contribute $\frac{4l^2-9}{4l^2-1}$. So $b_l^4/(b_{l-1}b_{l+1})^2\ge(1+\frac1{l^2-1})^4\,\frac{4l^2-9}{4l^2-1}$. This is at least $1$, since $(1+\frac1{l^2-1})^4\ge1+\frac4{l^2-1}$, $\frac{4l^2-1}{4l^2-9}=1+\frac2{l^2-9/4}$ and $4(l^2-\frac94)\ge2(l^2-1)$ for $l^2\ge\frac72$.
+
+\emph{Neighbours.} For $l_0<l<l+1<L$ we have $\frac{(l+1)^2-d^2}{l^2-d^2}\le\frac{(l+1)^2-(l-1)^2}{l^2-(l-1)^2}=\frac{4l}{2l-1}\le4$ and the other factors of $b_{l+1}^2/b_l^2$ are at most $1$, so $b_{l+1}\le4b_l$. For $l_0<l-1<l<L$ we have $\frac{s^2-(l-1)^2}{s^2-l^2}\le2$ and
+$\frac{((l-1)^2-d_1^2)((l-1)^2-d_2^2)}{(l^2-d_1^2)(l^2-d_2^2)}\cdot\frac{4l^2-1}{4(l-1)^2-1}\le(1-\frac1l)^4\,\frac{2l+1}{2l-3}\le1$ for $l\ge2$ (at $l=2$ and $\frac52$ the values are $\frac5{16}$ and $0.39$; for $l\ge3$ use $\ln(1-\frac1l)\le-\frac1l-\frac1{2l^2}$, $\ln\frac{2l+1}{2l-3}\le\frac4{2l-3}$ and $4l^2-8l-6\ge0$). So $b_{l-1}\le2b_l$.
+
+\emph{Size.} $b_l\ge\frac{(L^2-l^2)(l^2-l_0^2)}{8l}\ge\frac18L(L-l)(l-l_0)$, hence $\sum_lb_l^{-1}\le\frac8L\sum_{t=1}^{T-1}\frac1{t(T-t)}=\frac{16H_{T-1}}{LT}$.
+
+If $T$ is even, Lemma \ref{lc} with $\beta=b$, $r_1=4$, $r_2=2$ gives $\|B^{-1}\|\le2\sqrt2\cdot16H_{T-1}/(LT)$, the first bound. If $T$ is odd delete an end node; the same estimates hold for the shorter path. $H_{T-1}\le T/2$ gives the second bound.
+
+\emph{The bound in $\jm$.} On $\Inv$ the operators $\J_I\cdot(\J_J\times\J_K)$ for all triples and orders agree up to sign, by $\sum_I\J_I=0$. So $L$ may be computed from any of the three ways to form two pairs. Let $j_1\le j_2\le j_3\le j_4=\jm$ and pair $1$ with $4$ and $2$ with $3$. Since $\Inv\ne0$, $j_4\le j_1+j_2+j_3$, and
+$j_1\le\frac12(j_2+j_3)$, so $j_2+j_3\ge\frac23\jm$. Also $j_1+j_4\ge\jm$. Hence $L\ge\frac23\jm+1$ and $|\lambda|\ge L/(16\sqrt2)\ge(2\jm+3)/(48\sqrt2)$.\qed
+
+\smallskip Over all spins up to $7$ the smallest eigenvalue is at least $4.89$ times the first bound (numerical). The extreme case is $j_I=\frac12$, with $\lambda=\frac{\sqrt3}4$.
+
+\section{Vertices without a gap}
+\subsection{Two and three large spins}\label{large}
+For $22$ classes at six edges and $349$ at seven edges two spins $x$ and $x+d$ tend to infinity and the other spins are fixed, mostly $\frac12$. By Lemma \ref{red} the operator is a matrix of fixed size, $6$ to $10$ at six edges and $10$ or $14$ at seven, linear in $x$. In the classes $6.11$, $7.75$ and $7.121$ the spins on three edges are
+$x$, $3x$ and $3x+\frac d2$ with $d\in\{0,1\}$; Lemma \ref{red} applies again, the sizes are $12$, $24$, $24$ and the entries are polynomials in $x$. In all $374$ cases the exact polynomials satisfy $\deg c_{k_0}<\deg c_{k_0+2}$, and Lemma \ref{crit} proves that there is no gap. The spins are in Table \ref{tab6} and in \texttt{table\_seven\_edges.txt}; the polynomials
+are computed in exact arithmetic by \texttt{no\_gap\_certificates.py} and a second time, by separate code, in \texttt{second\_certificates.py}. For example, in class $6.23$ with spins $\frac12$ on four edges and $x,x$ on two, $\lambda_{\min}^2\le\frac{27}{256}x^{-2}(1+o(1))$.
+
+\begin{remark}[Why $1/x$ is common] This is an explanation, not part of the proof. Let $d=0$ and let $R_\pi$ be the rotation by $\pi$ about the $x$ axis on $U_0$; it changes the sign of $W_z$. The part of $-\frac12W^-S^+$ that is odd under $R_\pi$ is a combination of $W_z$ and $[\Sv^2,W_z]$ and vanishes between vectors of $\ker W_z$. The even part is antisymmetric, in a real basis, on each
+of the two spaces $\ker W_z\cap\{R_\pi=\pm1\}$. If both have odd dimension, one state in each is left without energy at first order.\end{remark}
+
+\subsection{Pell equations: classes 6.4, 7.4, 7.10, 7.38}
+\begin{theorem}\label{pell} The classes $6.4$, $7.4$, $7.10$ and $7.38$ have no gap.\end{theorem}
+\begin{proof} \emph{Class $6.4$}, edges numbered as in Table \ref{tab6}. The six non-zero $\tau$, all $\pm2$, belong to the $4$-sets that contain $\{1,2,4\}$ or $\{3,5,6\}$. So $Q=2(\pm X\pm X')$ with $X=\J_1\cdot(\J_2\times\J_4)$ and $X'=\J_3\cdot(\J_5\times\J_6)$, which commute with each other and with $\K^2$, $\K=\J_1+\J_2+\J_4$. For fixed total spin $k$ of $\K$ the eigenvalues of
+$Q$ are the numbers $2(\pm\alpha\pm\alpha')$, where $\alpha,\alpha'$ are eigenvalues of two four-valent operators with the common fourth spin $k$. Let $j_1=j_3=\frac12$. By the triangle lemma of \cite{P1}, or by \eqref{me}, $\alpha$ is $\pm$ the area of the triangle with sides $j_2+\frac12$, $j_4+\frac12$, $k+\frac12$, and similarly $\alpha'$.
+Take $k=\frac32$ and let $X^2-3Y^2=1$ with $X$ even; there are infinitely many solutions, $X+Y\sqrt3=(2+\sqrt3)^{2m+1}$, and $\frac X2$ and $Y$ are odd. Let $j_2=j_4=\frac X4-\frac12$, $j_5=\frac Y2$, $j_6=\frac Y2-1$. The sides are $(\frac X4,\frac X4,2)$ and $(\frac{Y+1}2,\frac{Y-1}2,2)$, and Heron's formula gives
+$16\alpha^2=4(\frac{X^2}4-4)=X^2-16$ and $16\alpha'^2=3(Y^2-4)=X^2-13$. So $Q$ has the eigenvalue $\frac12\bigl(\sqrt{X^2-13}-\sqrt{X^2-16}\bigr)$, which is not $0$ and tends to $0$.
+
+\emph{Class $7.10$} merges to $6.4$ (Lemma \ref{merge}).
+
+\emph{Class $7.4$}, edges $0,\dots,6$ in the order of the file. Here $Q=2(\pm\J_0\cdot\J_2\times\J_4\pm\J_1\cdot\J_3\times\J_6)$, and edge $5$ couples the total spins of the two triples. Take the spins above, both totals $\frac32$ and $j_5=1$.
+
+\emph{Class $7.38$}, edges $0,\dots,6$. Here $Q=2(\pm X\pm C)$ with $X=\J_0\cdot(\J_1\times\J_5)$ and $C=\sum_{a<b<c}\J_a\cdot(\J_b\times\J_c)$ over the four edges $2,6,3,4$ in this order. Both commute with $\K^2$, $\K=\J_0+\J_1+\J_5$. Let its spin be $\frac12$. Let $x^2-2y^2=-1$, with infinitely many solutions, $x,y$ odd, and $p=\frac{x-1}4$. Take
+$j_0=\frac12$, $j_1=j_5=\frac{y-1}2$, $(j_6,j_3)=(\frac12,p-\frac12)$, $(j_2,j_4)=(\frac12,p)$. $X$ has the eigenvalue $\alpha$ with $16\alpha^2=y^2-1$ (sides $1,\frac y2,\frac y2$). By Section \ref{halfsec} $C$ is a path with three nodes whose bonds have the squares $\frac{4p^2-1}{16}$ and $\frac{(2p+1)^2-1}{16}$, so it has the eigenvalue
+$\alpha'$ with $16\alpha'^2=8p^2+4p-1=\frac{x^2-3}2=y^2-2$. So $Q$ has the eigenvalue $\frac12(\sqrt{y^2-1}-\sqrt{y^2-2})\ne0$, which tends to $0$.\end{proof}
+
+\subsection{Exponential decay: class 6.26}
+\begin{theorem}\label{exp} In class $6.26$ let $n\ge4$ and $(j_1,\dots,j_6)=\frac12(1,n-2,2,n-1,n,n)$. Then $\dim\Inv=6n-8$, $Q$ is invertible, and its smallest eigenvalue in modulus is at most $2^{2-n}(n-2)(2n-1)\sqrt n$.\end{theorem}
+\begin{proof} The coefficients $\tau(IJK6)$ are $-2$ for $IJK=123$, $125$, $145$, $345$, they are $2$ for $134$, $235$, further $4$ for $124$, $-4$ for $234$, and $0$ for $135$, $245$. With $\K=\J_1+\J_3$, $\Lv=\J_2+\J_4$, $\M=\J_5+\J_6$, so $\K+\Lv+\M=0$, this is
+\[Q=4\,\K\cdot(\J_2\times\J_4)-2\,\K\cdot(\Lv\times\J_5)+2\,(\J_1\times\J_3)\cdot\Lv .\]
+In the basis $|k,l,m\rangle$ of the total spins of $\K,\Lv,\M$ the first term changes only $l$, by $\pm1$, the second only $m$, the third only $k$, and the moduli are $4m(l;j_2j_4|km)$, $2m(m;j_5j_6|kl)$, $2m(k;j_1j_3|lm)$ in the notation \eqref{me}. Here $k\in\{\frac12,\frac32\}$, $l\in\{\frac12,\dots,n-\frac32\}$, $m\in\{0,\dots,n\}$ and
+$|l-m|\le k\le l+m$. Colour a state by the parity of $m-l-k$. One class, $E$, consists of $a_l=(\frac12,l,l-\frac12)$, $b_l=(\frac32,l,l+\frac12)$, $c_l=(\frac32,l,l-\frac32)$, the other, $O$, of $a'_l=(\frac12,l,l+\frac12)$, $b'_l=(\frac32,l,l+\frac32)$, $c'_l=(\frac32,l,l-\frac12)$; the states $c_{1/2}$ and $c'_{1/2}$ do not exist. Both classes have
+$3n-4$ elements and $Q$ exchanges them. The neighbours in $E$ of the states of $O$ are
+\[b'_l:\ b_l,\,b_{l+1};\qquad a'_l:\ a_l,\,a_{l+1},\,b_l;\qquad c'_l:\ c_l,\,c_{l+1},\,a_l,\,b_l,\,b_{l-1},\]
+where members with $l+1>n-\frac32$ are absent, and the couplings of $b'_l$ to $b_l$, of $a'_l$ to $a_l$ and of $c'_l$ to $c_l$ are not zero.
+
+\emph{$Q$ is invertible.} Let $v$ be supported on $E$ and $Qv=0$. The equations at $b'_l$, read from the top $l=n-\frac32$ downwards, give $v(b_l)=0$ for all $l$. Then those at $a'_l$ give $v(a_l)=0$, and then those at $c'_l$ give $v(c_l)=0$. So $Q$ is injective on $E$. Both classes have the same size, so $Q$ is invertible.
+
+\emph{A small vector.} Let $v$ be supported on the states $c_l$, $l=\frac32,\dots,n-\frac32$, with $v(c_{3/2})=1$, and choose $v(c_{l+1})$ so that $(Qv)(c'_l)=0$. The only neighbours of $c_l$ are $c'_l$ and $c'_{l-1}$, so $Qv$ is supported on the last state $c'_{n-3/2}$. With $m=l-\frac12$, \eqref{me} gives for the moduli $y_m$ of the coupling $c'_lc_l$ and $x_m$ of $c'_lc_{l+1}$
+\[y_m^2=\tfrac34(n+1-m)(n+1+m)\,m^2\,\tfrac{2m+3}{2m+1},\qquad x_m^2=3m(m+2)(n-m-2)(n+m+1),\]
+\[\prod_{m=1}^{n-3}\frac{y_m^2}{x_m^2}=4^{-(n-3)}\prod_{m=1}^{n-3}\frac{n+1-m}{n-2-m}\cdot\frac m{m+2}\cdot\frac{2m+3}{2m+1}=4^{-(n-3)}\,\frac{n(2n-3)}9 .\]
+So $\|Qv\|=y_{n-2}\,2^{-(n-3)}\,\frac13\sqrt{n(2n-3)}=2^{2-n}(n-2)(2n-1)\sqrt n$, while $\|v\|\ge1$.\end{proof}
+For $n=8$ the smallest eigenvalue is $0.0929$ and for $n=20$ it is $3.5\cdot10^{-5}$ (numerical).
+
+\section{The class (2,2,2,0): proof of Theorem \ref{half}}\label{halfsec}
+Let $1$ be the common edge, with spin $J$. The other four can be numbered $2,3,4,5$ so that $Q=\pm2C$ with
+\[C=\sum_{2\le a<b<c\le5}\J_a\cdot(\J_b\times\J_c)=\J_2\cdot(\J_3\times\M)+\Lv\cdot(\J_4\times\J_5),\qquad\Lv=\J_2+\J_3,\quad\M=\J_4+\J_5 .\]
+In the basis $|l,\kappa\rangle$ of the total spins of $\Lv$ and $\M$ the first term changes $l$ by $\pm1$ and the second $\kappa$; $|l-\kappa|\le J\le l+\kappa$. Put $a=j_2+j_3+1$, $a'=|j_2-j_3|$, $b=j_4+j_5+1$, $b'=|j_4-j_5|$, so that $a'\le l\le a-1$ and $b'\le\kappa\le b-1$, and
+\[G_1(t)=(a^2-t^2)(t^2-a'^2),\qquad G_2(t)=(b^2-t^2)(t^2-b'^2).\]
+
+\subsection{Common spin 1/2}
+Now $|l-\kappa|=\frac12$ and $C$ is a path. By \eqref{me} its bonds are, at the points $t$ of a lattice of step $\frac12$, alternately $A(t)=\frac14\sqrt{G_1(t)}$ with $t=\kappa+\frac12\in a+\mathbb Z$ and $B(t)=\frac14\sqrt{G_2(t)}$ with $t=l+\frac12\in b+\mathbb Z=a+\frac12+\mathbb Z$, and all lattice points strictly between $t_-=\max(a',b')$ and $t_+=\min(a,b)$ occur.
+
+\emph{One crossing.} $G_2-G_1$ is a polynomial of degree at most one in $t^2$. Say $a'>b'$ (else exchange the names; equality is impossible). Then $B>A$ at $t_-$, and the first bond is a $B$. If $a<b$ then $B>A$ on the whole interval and the last bond is a $B$. If $a>b$ there is one $t_*$ with $B\ge A$ for $t\le t_*$ and $B\le A$ for $t\ge t_*$, and the last bond is an $A$; then the
+number of nodes is odd and we delete an odd-numbered node next to $t_*$, so that in the left piece the bonds are $B(t),A(t+\frac12),B(t+1),\dots$ with every $A$-bond at a point $\le t_*$, and in the right piece $A(t),B(t+\frac12),\dots$ with every $B$-bond at a point $\ge t_*$.
+
+\emph{Bound.} In each piece the odd bonds are values of one function $F\in\{A,B\}$ on a lattice of step $1$, and the even bonds are at most the values of the same $F$ half a step further. $F(t)=\frac14\sqrt{(f^2-t^2)(t^2-f'^2)}$ is log-concave, and for $f'+1\le t\le f-1$ we have $F(t+\frac12)\le\frac32F(t)$ and $F(t-\frac12)\le\sqrt{3/2}\,F(t)$. With
+$u=t-f'\in\{1,\dots,U-1\}$, $U=f-f'$, $F\ge\frac14\sqrt{(f-t)f\,(t-f')t}\ge\frac14u\sqrt{U(U-u)}\ge\frac14u(U-u)$, so $\sum1/F\le8H_{U-1}/U\le4$. By Lemma \ref{lc} $\|B^{-1}\|\le(\frac32)^{3/4}\cdot4<5.5$, so every non-zero eigenvalue of $C$ has modulus at least $0.18$.
+
+\subsection{Common spin 1}
+Now $l-\kappa\in\{0,\pm1\}$. Write $d_m=|m,m\rangle$, $u_t=|t,t-1\rangle$, $v_t=|t-1,t\rangle$. $C$ maps the span of the $d_m$ to the span of the $u_t,v_t$ and back, so its non-zero eigenvalues are $\pm\lambda$ with $\lambda^2$ an eigenvalue of the form $E(\psi)=\|C\psi\|^2$ on $\psi=\sum_m\psi_md_m$, $m\in I=\{\max(a',b'),\dots,\min(a,b)-1\}$, $m\ne0$.
+
+\emph{Signs.} The matrix elements of $C$ may be taken real and $\ge0$. Indeed by \eqref{comm} the first term of $C$ is $-\frac i4[\Lv^2,\Nv\cdot\M]$ with $\Nv=\J_2-\J_3$. By the formula for the scalar product of two vector operators \cite[(7.1.6) and Table 5]{Ed}, $\langle l-1,\kappa|\Nv\cdot\M|l,\kappa\rangle$ is
+$(-1)^{l+\kappa+J}\left\{{J\atop1}{\kappa\atop l}{l-1\atop\kappa}\right\}$ times the reduced element of $\Nv$ between $l-1$ and $l$, which does not depend on $\kappa$, and that of $\M$ at $\kappa$, which is $\sqrt{\kappa(\kappa+1)(2\kappa+1)}\ge0$; the $6j$-symbol has the sign $(-1)^{l+\kappa+J}$. So the sign of the element does not depend on $\kappa$. In the same way the sign of the elements of the second term does not depend on $l$. All these signs, and the factors $\pm i$, are removed by multiplying $|l,\kappa\rangle$ by a function of $l$
+times a function of $\kappa$.
+
+\emph{The form.} \eqref{me} gives the squares of the matrix elements
+\[\langle u_t|C|d_{t-1}\rangle^2=\tfrac{t-1}{4(2t-1)}G_1(t),\quad\langle u_t|C|d_t\rangle^2=\tfrac{t+1}{4(2t+1)}G_2(t),\]
+and the same with $G_1,G_2$ exchanged for $v_t$. Put $\psi_m=(-1)^{m-\min I}c_m\varphi_m$ with $c_m^2=\frac{2m+1}{m(m+1)}$, and $\varphi_m=0$ for $m\notin I$. Then
+\begin{equation}\label{form}E=\sum_t\frac1{4t}\Bigl[V(t)\,(\varphi_{t-1}^2+\varphi_t^2)+2\sqrt{G_1G_2}(t)\,(\varphi_{t-1}-\varphi_t)^2\Bigr],\qquad V=\bigl(\sqrt{G_1}-\sqrt{G_2}\bigr)^2,\end{equation}
+and $\|\psi\|^2=\sum_mc_m^2\varphi_m^2$, where $t$ runs from $\min I$ to $\max I+1$. (States that do not exist enter with coefficient $0$.) As $4m\,c_m^2\le8$ and $4(m+1)c_m^2=4(2+\frac1m)\le16$,
+\begin{equation}\label{loc}\text{if }\max(V(m),V(m+1))\ge\tfrac14\text{ for every }m\in I,\text{ then }E\ge\tfrac1{64}\|\psi\|^2 .\end{equation}
+
+\emph{Case A: $a'>b'$ and $a>b$} (or both reversed). $G_1-G_2=\Lambda(t^2-t_*^2)$ with $\Lambda=a^2-b^2+a'^2-b'^2$; it is negative at $t=a'$ and positive at $t=b$, so $a'<t_*<b$. For $a'\le t\le b$, $G_1+G_2\le(a^2+b^2)t^2$ and
+$V\ge\frac{(G_1-G_2)^2}{2(G_1+G_2)}\ge\frac{\Lambda^2}{2(a^2+b^2)}\,(t-t_*)^2\,\frac{(t+t_*)^2}{t^2}\ge(t-t_*)^2$. The last step holds since with $a=b+r$, $r\ge1$, $\Lambda\ge r(2b+r)+1$, so $\Lambda^2\ge(2b+r)^2+2r(2b+r)\ge4b^2+4br+2r^2=2(a^2+b^2)$. One of $m$, $m+1$ has distance at least $\frac12$ from $t_*$, and \eqref{loc} applies.
+
+\emph{Case B: $a>b$ and $a'\le b'$} (or the names exchanged). $G_1-G_2=(a^2-b^2)(t^2-a'^2)+(b^2-t^2)(b'^2-a'^2)\ge0$, so $V\ge\frac{(G_1-G_2)^2}{4G_1}\ge\frac{(a^2-b^2)^2(t^2-a'^2)}{4a^2}$. At $t=m+1\le b$ we have $t^2-a'^2\ge1$ and $a^2-b^2=(a-b)(a+b)\ge a$, so $V\ge\frac14$ and \eqref{loc} applies.
+
+\emph{A Hardy inequality.} Let $c'\in\{a',b'\}$ be the larger of the two, $a=b$, $g_t=\frac1{2t}(a^2-t^2)(t^2-c'^2)$ for $c'<t<a$. By Cauchy's inequality
+\[\sum_{m>c'}c_m^2(\varphi_m-\varphi_{c'})^2\le S\sum_{t>c'}g_t(\varphi_t-\varphi_{t-1})^2,\qquad S=\sum_{t>c'}\frac1{g_t}\sum_{m\ge t}c_m^2 .\]
+With $t=c'+i$: $t^2-c'^2\ge it$, $a^2-t^2\ge a(a-t)$, $\sum_{m\ge t}c_m^2\le\sum_{m\ge t}\frac2m\le\frac{2(a-t)}t$, so $S\le\sum_i\frac4{a\,i\,t}\le\frac4a\cdot\frac{\pi^2}6<\frac{6.6}a$.
+
+\emph{Case C: $a=b$, $a'<b'$} (or exchanged). Here $b'\ge1$ and $D=b'^2-a'^2\ge2b'-1\ge b'$. The term $t=b'$ of \eqref{form} is $\frac1{4b'}(a^2-b'^2)D\,\varphi_{b'}^2$, so $\varphi_{b'}^2\le4E/(a^2-b'^2)$. As $\sqrt{G_1G_2}\ge G_2$, the other terms are at least $\sum g_t(\varphi_t-\varphi_{t-1})^2$ with $c'=b'$. With $\sum_mc_m^2\le\frac{2(a-b')}{b'}$ we get
+$\|\psi\|^2\le2\bigl(S+\frac{8}{b'(a+b')}\bigr)E\le\frac{29.2}aE\le14.6\,E$, because $a\ge2$.
+
+\emph{Case D: $a=b$, $a'=b'$.} Now $V=0$ and $E=\sum_tg_t(\varphi_t-\varphi_{t-1})^2$. If $a'>0$ the kernel is spanned by $z$, $\varphi\equiv1$, and for $\psi$ orthogonal to $z$, $\|\psi\|^2\le\|\psi-\varphi_{a'}z\|^2\le S\,E$. If $a'=0$ the state $d_0$ does not exist, $\varphi_0=0$, and $\|\psi\|^2\le S\,E$ directly. So $\lambda^2\ge a/6.6>\frac14$.
+
+In all cases $\lambda^2\ge\frac1{64}$, so $|\lambda|\ge\frac18$ for $C$ and $\frac14$ for $Q$.\qed
+
+\smallskip The smallest values found numerically are $0.5697$ for $J=\frac12$ and $0.9192$ for $J=1$ (eigenvalues of $C$, all $2j\le14$ and random larger spins).
+
+\begin{remark}[The two classes at five edges] In class $5.3$ the weights of the two terms of $Q$ are $4$ and $2$ instead of $2$ and $2$. Then $4G_2-G_1$ has degree two in $t^2$, two crossings are possible, and between them the exponential decay of \cite{P1} takes place. Up to a factor, $C$ is the first coefficient after the total spin in the spin-$\frac12$ transfer matrix of a periodic chain with the four spins $j_2,\dots,j_5$.\end{remark}
+
+\section{The cubic vertex: proof of Theorem \ref{cub}}
+\begin{lemma}[half-turn]\label{turn} Let six edges be split into $S=\{1,2,3\}$ and $S'=\{4,5,6\}$ such that $\tau(1,2,3,w)$ is the same number for all $w\in S'$ and $\tau(w,4,5,6)$ is the same for all $w\in S$. Let $k$ be the total spin of $\K=\J_1+\J_2+\J_3$ and $U=(-1)^{k-k_0}$, $k_0$ its least value. Then $UQU^{-1}$ is the operator obtained by changing the
+sign of $\tau$ on the nine $4$-sets with two elements in $S$ and two in $S'$.\end{lemma}
+\begin{proof} Let $X=\J_1\cdot(\J_2\times\J_3)$, $X'=\J_4\cdot(\J_5\times\J_6)$, $\tau(1,2,3,w)=s$, $\tau(w,4,5,6)=s'$. Then $Q=sX-s'X'+D$, where $D$ has the coefficients $\epsilon$ except that those of $X$ and $X'$ are $e=\epsilon(123)-s$ and $e'=\epsilon(456)+s'$. The function $\tau_D$ of $D$ is $0$ on the $4$-sets with three elements in $S$ or in $S'$,
+that is
+\[e=\epsilon(12w)-\epsilon(13w)+\epsilon(23w)\ \ (w\in S'),\qquad e'=\epsilon(w45)-\epsilon(w46)+\epsilon(w56)\ \ (w\in S),\]
+and equals $\tau$ on the others. $X$ and $X'$ commute with $\K^2$. We show that $D$ connects only different values of $k$; since it is a sum of $X$, $X'$ and scalar products of a vector operator on $S$ with one on $S'$, it then changes $k$ by exactly $\pm1$, and $UDU^{-1}=-D$, which is the claim.
+On $\Inv$ we have $\K'=\J_4+\J_5+\J_6=-\K$. For vector operators $\mathbf V$ on $S$ and $\mathbf V'$ on $S'$ the part of $\mathbf V\cdot\mathbf V'$ that preserves $k$ is $-(\mathbf V\cdot\K)(\mathbf V'\cdot\K')/(k(k+1))$ by the projection theorem, and $0$ for $k=0$. For $x,y,z$ the elements of $S$ in cyclic order $(\J_x\times\J_y)\cdot\K=X$, because
+$(\J_x\times\J_y)\cdot(\J_x+\J_y)=0$. So the part of $\sum_{x<y\in S,\,w\in S'}\epsilon(xyw)(\J_x\times\J_y)\cdot\J_w$ that preserves $k$ is
+\[-\frac{X}{k(k+1)}\sum_{w\in S'}\bigl(\epsilon(12w)-\epsilon(13w)+\epsilon(23w)\bigr)\,\J_w\cdot\K'=-\frac{e\,X\,\K'^2}{k(k+1)}=-e\,X,\]
+which cancels the term $eX$ of $D$. For $k=0$ both vanish, since then $\J_3=-\J_1-\J_2$ and $X=0$. The terms with two factors in $S'$ cancel $e'X'$ in the same way.\end{proof}
+
+\emph{First statement.} For the cubic vertex let $1,2,3$ be the edges with tangents $e_x,e_y,e_z$ and $4,5,6$ those with $-e_x,-e_y,-e_z$. Then $\tau(1,2,3,w)=2$ for $w=4,5,6$: for $w=4$ the four signs are $\epsilon(123)=1$, $\epsilon(124)=\epsilon(134)=0$, $\epsilon(234)=-1$, and the other two cases follow by cyclic symmetry. By the symmetry $\dot e\to-\dot e$ the numbers $\tau(w,4,5,6)$ are equal as
+well. The turned $\tau$ is the $\tau$ of class $6.14$ up to numbering, with $S$ and $S'$ suitably placed; this is a comparison of fifteen integers, done by \texttt{merging\_and\_half\_turn.py}. The cubic vertex itself has the $\tau$ of no class in general position.
+
+\emph{Second statement.} Write $Q=\Cv\cdot(\A\times\B)$ with $\A=\J_1-\J_4$, $\B=\J_2-\J_5$ and $\Cv=\J_3-\J_6$, the difference of the two spins $\frac12$. $\Cv$ is odd under the exchange of these two, so it maps the singlet to the triplet and back, and $C_a|0\rangle=|a\rangle$ is an orthonormal basis of the triplet. For equal spins in a pair, $\A$ and $\B$ change the total spins $l_A$ and
+$l_B$ of the pairs by exactly $\pm1$. The singlet states are $s_l=|l,l,0\rangle$. $\A\times\B$ takes $s_l$ to states with $|l_A-l_B|\le1$, that is to $t_{l\pm1}$, where $t_m=|m,m,1\rangle=\sum_a|a\rangle L_a|m,m;0\rangle/\sqrt{m(m+1)}$ and $\Lv$ is the total of the first pair. From $\Lv\times\A=\frac i2([\Lv^2,\A]+2\A)$ and $\Lv\cdot(\A\times\B)=(\Lv\times\A)\cdot\B$ the
+bonds are
+\[|\langle t_l|Q|s_{l-1}\rangle|=\sqrt{\tfrac{l+1}l}\;q_l,\quad|\langle t_l|Q|s_{l+1}\rangle|=\sqrt{\tfrac l{l+1}}\;q_{l+1},\quad q_l=|\langle s_{l-1}|\A\cdot\B|s_l\rangle|=l\,\sqrt{\tfrac{(n_1^2-l^2)(n_2^2-l^2)}{4l^2-1}},\]
+$n_1=2j+1$, $n_2=2j'+1$, the last by the proof of Lemma \ref{mel}. So $Q$ is the union of the two paths $s_0t_1s_2t_3\dots$ and $s_1t_2s_3\dots$, each beginning with a bond of the first kind. $q_l$ decreases with $l$, so the ratios (second kind)/(first kind) at the same $l$, $\frac l{l+1}\frac{q_{l+1}}{q_l}$, are less than $1$, and \eqref{inv} gives
+$|(B^{-1})_{ik}|\le1/q_{l}$ with $l$ the index of the $k$-th bond of the first kind. With $q_l\ge\frac12(n^2-l^2)\ge\frac12n(n-l)$ we get $\|B^{-1}\|_{\HS}^2\le\sum_l\frac{4n}{n^2(n-l)^2}\le\frac{2\pi^2}{3n}$. From a path with an odd number of nodes delete the last one.\qed
+
+\section{Proof of Theorems \ref{main} and \ref{count} and of Corollary \ref{all}}
+\textbf{The lists.} \texttt{sign\_classes.py} builds all sign vectors on $n+1$ edges from those on $n$ by the three-term Grassmann--Pl\"ucker relations, starting from the $384$ on five edges, and sorts them into orbits and classes. Every orbit is realised by the integer tangents in \texttt{classes.json}, so nothing is missing and nothing is superfluous. \texttt{second\_counts.py} confirms the
+numbers by other code.
+
+\textbf{Six and seven edges.} By Lemma \ref{merge} the classes $6.1,6.2$ and $7.1,7.2,7.6$ merge to a four-valent vertex with $Q=\pm2\,\J_1\cdot(\J_2\times\J_3)$ and have a gap by Theorem \ref{four}. $6.7,6.9$ and $7.11,7.16,7.20,7.30$ merge to $5.2$; if a merged spin is $0$ the operator is four-valent or zero, so they have a gap if and only if $5.2$ has one.
+$7.81$ merges to $6.14$, and where the merged spin is $0$ to $5.2$. $7.39$ and $7.78$ merge to $6.11$ and $7.10$ to $6.4$, which have no gap. The rest is Section 5. For five edges $5.1$ merges to four edges and $5.3$ is treated in \cite{P1}. This proves Theorem \ref{count}.
+
+\textbf{Half-space.} Four tangents in general position have $|\tau|=4$ if and only if they have a linear relation with four positive coefficients. If the tangents are not in a closed half-space then $0$ is in the interior of their convex hull, so by Carath\'eodory's theorem and general position it is a combination of four of them with positive coefficients, and some $\tau$ is $\pm4$. No class with
+$Q=0$, with a gap, or undecided has a $\tau=\pm4$. This proves Theorem \ref{main}.\qed
+
+\textbf{Corollary \ref{all}.} Tangents $(p_I,1)$ with points $p_I$ in the plane, no three on a line, are in general position. Let $p$ be a vertex of the convex hull of such points and $\ell$ a line through $p$ with all other points strictly on one side. Call $\ell$ horizontal and this side ``above''. Replace $p$ by points $a_1,\dots,a_m$ close to $p$ on a small arc $y=\eta t^2$, $\eta>0$, ordered from
+left to right. For $i<j<k$ and other points $q,r,s$: $\epsilon(a_ia_ja_k)=\epsilon(a_ia_jq)=1$ and $\epsilon(a_iqr)=\epsilon(pqr)$. Hence $\tau$ vanishes on $4$-sets with two or more $a$'s and $\tau(a_iqrs)=\tau(pqrs)$, so Lemma \ref{merge} applies. Start with a triangle and a point inside it: there $\tau=\pm2$, and Theorem \ref{four} gives a gap for every $N\ge4$. Start with class $6.3$, which has tangents
+in a half-space: no gap for every $N\ge6$. For $N=5$ take class $5.3$.\qed
+
+\smallskip This is consistent with the numerical finding of \cite{BR3} that at seven edges the smallest non-zero eigenvalue grows with $\jm$ for no class: in a merged class the merged spin can stay small while $\jm$ grows, so the smallest eigenvalue stays constant.
+
+\section{Open questions}
+\begin{enumerate}\itemsep2pt
+\item Class $5.2$ with common spin $J\ge\frac32$. The numerical results show a smallest eigenvalue that grows with $\jm$. This class decides $6.7,6.9,7.11,7.16,7.20,7.30$.
+\item The cubic vertex, or class $6.14$, for all spins. In the basis of Theorem \ref{exp} the operator of $6.14$ is a sum of three terms with equal weights $2,2,2$, where $6.26$ has $4,2,2$. Together with $5.2$ this decides $7.81$. The numerical results show a growing smallest eigenvalue.
+\item Eight and more edges. Is there a gap only at vertices that merge to four edges, to $5.2$ or to $6.14$?
+\item Other volume operators, for instance that of Rovelli and Smolin \cite{RS}.
+\end{enumerate}
+
+\section*{Programs}
+The programs are at \url{https://github.com/arhancanli/quantavane-volume-gap-many-edges}. Theorems \ref{main} and \ref{count} depend on two finite computations: the list of classes, with the comparison of integers $\tau$ (Lemma \ref{merge} and Theorem \ref{cub}), and the $374$ certificates of Section \ref{large}. Both use exact integers and fractions, and both were done a second time with separately
+written code (the second count identifies orbits by hash values). The other proofs do not depend on programs; their formulas are checked against the operator built from the spin matrices. The proofs of this paper are not formalised in Lean. The first paper, on class $5.3$, is.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{P1} A.~Canli, A proof that the Ashtekar--Lewandowski volume operator has no gap, preprint, version 2.0, December 2026, \url{https://github.com/arhancanli/quantavane-volume-gap}.
+\bibitem{AL} A.~Ashtekar, J.~Lewandowski, Quantum theory of geometry II: Volume operators, Adv.\ Theor.\ Math.\ Phys.\ 1 (1998) 388--429, arXiv:gr-qc/9711031.
+\bibitem{BT} J.~Brunnemann, T.~Thiemann, Simplification of the spectral analysis of the volume operator in loop quantum gravity, Class.\ Quantum Grav.\ 23 (2006) 1289, arXiv:gr-qc/0405060.
+\bibitem{BR1} J.~Brunnemann, D.~Rideout, Properties of the volume operator in loop quantum gravity I: Results, Class.\ Quantum Grav.\ 25 (2008) 065001, arXiv:0706.0469.
+\bibitem{BR2} J.~Brunnemann, D.~Rideout, Properties of the volume operator in loop quantum gravity II: Detailed presentation, Class.\ Quantum Grav.\ 25 (2008) 065002, arXiv:0706.0382.
+\bibitem{BR3} J.~Brunnemann, D.~Rideout, Oriented matroids -- combinatorial structures underlying loop quantum gravity, Class.\ Quantum Grav.\ 27 (2010) 205008, arXiv:1003.2348.
+\bibitem{BH1} E.~Bianchi, H.~M.~Haggard, Discreteness of the volume of space from Bohr--Sommerfeld quantization, Phys.\ Rev.\ Lett.\ 107 (2011) 011301, arXiv:1102.5439.
+\bibitem{BH2} E.~Bianchi, H.~M.~Haggard, Bohr--Sommerfeld quantization of space, Phys.\ Rev.\ D 86 (2012) 124010, arXiv:1208.2228.
+\bibitem{Rev} H.~M.~Haggard, J.~Lewandowski, H.~Sahlmann, Emergence of Riemannian quantum geometry, in: Handbook of Quantum Gravity, Springer, 2023, arXiv:2302.02840.
+\bibitem{Ed} A.~R.~Edmonds, Angular momentum in quantum mechanics, Princeton University Press, 1957.
+\bibitem{DP} R.~De Pietri, Spin networks and recoupling in loop quantum gravity, Nucl.\ Phys.\ B Proc.\ Suppl.\ 57 (1997) 251--254, arXiv:gr-qc/9701041 (not opened).
+\bibitem{GT} K.~Giesel, T.~Thiemann, Consistency check on volume and triad operator quantisation in loop quantum gravity I, Class.\ Quantum Grav.\ 23 (2006) 5667--5692, arXiv:gr-qc/0507036; II, arXiv:gr-qc/0507037 (not opened).
+\bibitem{LL} J.-M.~L\'evy-Leblond, M.~L\'evy-Nahas, Symmetrical coupling of three angular momenta, J.\ Math.\ Phys.\ 6 (1965) 1372 (not opened).
+\bibitem{RS} C.~Rovelli, L.~Smolin, Discreteness of area and volume in quantum gravity, Nucl.\ Phys.\ B 442 (1995) 593--619, arXiv:gr-qc/9411005.
+\end{thebibliography}
+
+\clearpage
+{\footnotesize\setlength{\tabcolsep}{3pt}\setlength{\LTleft}{-14pt}
+\begin{longtable}{lrccll}
+\caption{The 31 classes at six edges: name, number of sign vectors, numbers of $4$-sets with $\tau=\pm4$ and $\pm2$, tangents in a half-space (H) or not (F), representative tangents, and the result, with spins in the order of the tangents.}\label{tab6}\\
+class & vectors & $4,2$ & & tangents & result\\\hline\endhead
+\input{table6.tex}
+\end{longtable}}
+\end{document}
