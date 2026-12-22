@@ -25,6 +25,7 @@ For five to seven edges and the cubic vertex they have numerical results, correc
 
 ## Programs
 The lists of classes and the 374 families of spins without a gap are finite computations in exact arithmetic, done twice with separately written code. `programs/README.txt` says how to run them; each ends with `ALL CHECKS PASSED`. The list for seven edges is in `programs/data/table_seven_edges.txt`.
+The workflow [Checks](https://github.com/arhancanli/quantavane-volume-gap-many-edges/actions/workflows/checks.yml) runs all seven programs on a GitHub machine.
 The proofs of this paper are not formalised in Lean.
 
 ## Use of AI
