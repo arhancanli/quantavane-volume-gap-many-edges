@@ -77,6 +77,15 @@ The cubic vertex with protruding axes (Theorem 7 and Section 8). Written separat
    the smallest eigenvalue (exact for n = 1, 2).
    Last line: ALL CHECKS PASSED
 
-The parts (i) and (v) of Theorem 7 have constants that are not computed; no program tests them as a whole.
+Large spins of a fixed shape (Section 8.9). Written separately; standard library and numpy only.
+
+13. python3 programs/large_spins_check.py        about 1 second, fractions and double precision
+   The two examples (3n,2n on every axis; 3n,2n on two axes and n+1,1 on the third): for n = 1 the number of zero modes and an interval for
+   the smallest non-zero eigenvalue, exact by rank and inertia; for n = 1, 2, 3 in floating point from the matrix elements. One face with real
+   differences of the spins: constant number of zero modes, the path of the proof. The formulas for the motion and its contacts for the three
+   kinds of limit shapes. The bound for D^2; closed spins with some d = 0 are in Theorem 6. Controls: a wrong interval, the weights 1,2,1, and shapes with G_f < 0.
+   Last line: ALL CHECKS PASSED
+
+The parts (i) and (v) of Theorem 7 and the Theorems 43 and 45 have constants that are not computed; no program tests them as a whole.
 
 Programs 1, 2, 3 and 10 are part of proofs: 1, 2 and 3 of the lists, 10 of part (vi) of Theorem 7. The other theorems are proved in the paper by hand.
