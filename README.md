@@ -1,6 +1,6 @@
 # The volume gap in loop quantum gravity at vertices with four to seven edges
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.1: [`paper/main.pdf`](paper/main.pdf). Partly proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.2: [`paper/main.pdf`](paper/main.pdf). Partly proved in Lean 4. Not peer reviewed.
 
 In loop quantum gravity the volume of a region of space can take only certain values. Is there a smallest one above zero? The [first paper](https://github.com/arhancanli/quantavane-volume-gap) (version 2.0, proved in Lean 4)
 showed: not for the volume operator of Ashtekar and Lewandowski, because of certain vertices with five edges. This paper asks which vertices have a gap and which do not.
@@ -37,7 +37,7 @@ Part of the paper is proved in Lean 4 with Mathlib, with nothing assumed and onl
 | for every number of edges from 5 on, a vertex in general position without a gap | `QGVol.no_gap_every_N` |
 | the exact small eigenvalues in classes 6.4 and 7.4 | `QGVol.class64`, `QGVol.class74` |
 
-Not in Lean: the theorem that five to seven edges not in a half-space never have a gap (for five edges it is proved in Lean in the first paper), the tables of classes, the class (2,2,2,0) and the cubic vertex. These rest on the proofs in the paper and on the programs.
+Not in Lean: the theorem that five to seven edges not in a half-space never have a gap (for five edges it is proved in Lean in the first paper), the tables of classes, the four-edge bound with the harmonic number, the classes 6.26, 7.10 and 7.38, the class (2,2,2,0) and the cubic vertex. These rest on the proofs in the paper and on the programs.
 
 ## Use of AI
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.

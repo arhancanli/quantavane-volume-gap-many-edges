@@ -13,7 +13,7 @@
 \newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Inv}{\operatorname{Inv}}\newcommand{\HS}{\mathrm{HS}}\newcommand{\jm}{j_{\max}}
 \title{The volume gap in loop quantum gravity\\ at vertices with four to seven edges}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.1, 23 December 2026}
+\date{Preprint, version 1.2, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -279,7 +279,7 @@ The following statements are formalised and proved in Lean~4 (version 4.35.0) wi
 \item \texttt{class64}, \texttt{class74}, \texttt{no\_gap\_class74}: the eigenvalues in Theorem \ref{pell} for the classes $6.4$ and $7.4$, which are given there by their $\tau$; \texttt{t74\_gp}, \texttt{t74\_cls}: tangents that realise the second one.
 \item \texttt{gap\_every\_N\_full} and \texttt{no\_gap\_every\_N}: Corollary \ref{all}. For every $N\ge4$ there is a vertex in general position at which all non-zero eigenvalues of $Q$ have modulus at least $\frac1{8\sqrt2}$, and a non-zero eigenvalue occurs with spins $\ge\frac12$. For every $N\ge5$ there is a vertex in general position with volumes in $(0,\delta)$ for every $\delta>0$.
 \end{itemize}
-Not in Lean: Theorems \ref{main} and \ref{count} for six and seven edges, the first bound of Theorem \ref{four}, Theorems \ref{half}, \ref{cub} and \ref{exp}, and the class $7.38$. That the classes $6.4$ and $7.4$ of the tables have the stated $\tau$ is read off from the tables. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
+For $N\ge6$ the vertex without a gap comes from class $6.4$ instead of $6.3$. Not in Lean: Theorem \ref{main} for six and seven edges (for five edges it is proved in Lean in \cite{P1}), Theorem \ref{count}, Lemma \ref{merge}, the first bound of Theorem \ref{four}, Theorems \ref{half}, \ref{cub} and \ref{exp}, and the classes $7.10$ and $7.38$. That the classes $6.4$ and $7.4$ of the tables have the stated $\tau$ is read off from the tables. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
 \end{sloppypar}
 
 \section*{Programs}
