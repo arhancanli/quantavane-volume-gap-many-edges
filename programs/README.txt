@@ -46,7 +46,7 @@ Class 5.2 for every common spin. Written separately from both sets, with its own
 8. python3 programs/class52_check.py             about 5 seconds, fractions and double precision
    Parts (ii) and (iii) of Theorem 4: the matrix elements against the operator built from the spin matrices, the factorisation, the
    spectrum of X, the reduction to a triangular matrix, its explicit inverse and the bound 15.7, both bounds on grids of spins, and the
-   numerical values printed at the end of Section 6 and in Section 9.
+   numerical values printed at the end of Section 6 and in Section 10.
    Last line: ALL CHECKS PASSED
 
 The cubic vertex. Written separately, with its own operator; standard library and numpy only.
@@ -58,4 +58,25 @@ The cubic vertex. Written separately, with its own operator; standard library an
    class 6.26, and the numerical values printed in Sections 2 and 7.
    Last line: ALL CHECKS PASSED
 
-Programs 1, 2 and 3 are part of the proof of the lists. The other theorems are proved in the paper by hand.
+The cubic vertex with protruding axes (Theorem 7 and Section 8). Written separately from program 9; numpy, and python-flint for program 10.
+
+10. python3 programs/cubic_certificates.py       about 20 seconds, exact; one comparison in double precision
+   Part (vi) of Theorem 7: for 40 families of spins the determinant of 1 - Z on one side of a face, as a polynomial in the differences of the
+   spins. The degree is bounded in the paper beforehand, so the values on a finite grid determine the polynomial; all coefficients at the
+   points named in the paper have one sign. Control: with the value 3 in place of 1 this fails. With the argument 2 only the spins up to 1.
+   Last line: ALL CHECKS PASSED
+
+11. python3 programs/protruding_check.py         about 2 seconds, fractions and double precision
+   The lemmas and propositions of Sections 8.1 to 8.7 and the bounds of parts (ii), (iii), (iv), (vi) of Theorem 7 at random spins: the
+   identity (19), the functions outside a face, the dimensions, the commuting projections, one and several faces, the overlap on a plane,
+   the interpolation lemma. Control: with the weights 1,3,1 the projections do not commute.
+   Last line: ALL CHECKS PASSED
+
+12. python3 programs/multiplier_check.py         about 3 seconds, fractions and double precision
+   Section 8.8: the multiplier identity in exact fractions, with a control, Theorem 41, Corollary 42, and part (vii) of Theorem 7 against
+   the smallest eigenvalue (exact for n = 1, 2).
+   Last line: ALL CHECKS PASSED
+
+The parts (i) and (v) of Theorem 7 have constants that are not computed; no program tests them as a whole.
+
+Programs 1, 2, 3 and 10 are part of proofs: 1, 2 and 3 of the lists, 10 of part (vi) of Theorem 7. The other theorems are proved in the paper by hand.

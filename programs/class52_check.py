@@ -1,6 +1,6 @@
 """Checks of Theorem 4 (class 5.2 for every common spin), parts (ii) and (iii): Sections 6.3 to 6.7 of the paper.
 Self-contained, standard library and numpy.  Spins are passed doubled (integers).  Fractions where the text says exact, otherwise double precision.
-1 the operator from spin matrices against Lemma 16      2 the factorisation, Lemma 17      3 the spectrum of X, Lemma 18
+1 the operator from spin matrices against Lemma 17      2 the factorisation, Lemma 18      3 the spectrum of X, Lemma 19
 4 part (ii) on a grid      5 the reduction to a triangular matrix      6 the explicit inverse and its bound      7 part (iii)      8 numerical values"""
 import itertools, math, random
 from fractions import Fraction as Fr
@@ -32,7 +32,7 @@ def grid(tJ, tj):                              # R and Omega, pairs (2l, 2kappa)
     R = [(l, k) for l in range(abs(j2-j3), j2+j3+1, 2) for k in range(abs(j4-j5), j4+j5+1, 2)]
     return R, [r for r in R if abs(r[0]-r[1]) <= tJ <= r[0]+r[1]]
 def hops(tJ, tj):
-    """neighbours in Omega with the element of C (Lemma 16) and the element of Z"""
+    """neighbours in Omega with the element of C (Lemma 17) and the element of Z"""
     R, O = grid(tJ, tj); O = set(O); J = tJ/2; out = []
     for l, k in O:
         s = (l+k)/2; d = (l-k)/2
@@ -53,7 +53,7 @@ def least(M):                                  # smallest non-zero singular valu
     if min(M.shape) == 0: return None
     s = np.linalg.svd(M, compute_uv=False); s = s[s > 1e-9*max(1, s.max())]; return s.min() if len(s) else None
 
-# 1. Lemma 16
+# 1. Lemma 17
 n = 0; err = 0
 while n < 60:
     tj = tuple(random.randint(1, 4) for _ in range(4)); tJ = random.randint(1, 8)
@@ -63,7 +63,7 @@ while n < 60:
     e = operator_spectrum(tJ, tj); s = np.linalg.svd(C, compute_uv=False) if min(C.shape) else np.array([])
     f = np.sort(np.concatenate([s, s, np.zeros(len(S)+len(T)-2*len(s))])); assert len(e) == len(f); err = max(err, np.abs(e-f).max()); n += 1
 print("1 operator from spin matrices against the matrix elements: %d spin sets, largest difference %.0e" % (n, err)); assert err < 1e-9
-# 2. Lemma 17: C = D Z D/4 and D^2 >= (4/pi)(J+1/2)
+# 2. Lemma 18: C = D Z D/4 and D^2 >= (4/pi)(J+1/2)
 def gam(x): return math.exp(math.lgamma(x+1)-math.lgamma(x+.5))
 err = 0; low = 9; n = 0
 for _ in range(600):
@@ -76,7 +76,7 @@ for _ in range(600):
 for tJ in list(range(1, 200))+[1001]:          # s = J, ..., J+60 and all d
     f = min(2*gam(i/2)*gam((tJ+i+1)/2) for i in range(61)); h = min(2*gam(i/2)*gam((tJ-i)/2) for i in range(tJ+1)); low = min(low, f*h/(4/PI*(tJ+1)/2))
 print("2 factorisation: %d elements, relative difference %.0e; smallest D^2/((4/pi)(J+1/2)) = %.9f (proved: at least 1)" % (n, err, low)); assert err < 1e-9 and low > 1-1e-9
-# 3. Lemma 18
+# 3. Lemma 19
 err = 0
 for p in range(1, 15):
     for q in range(1, 15):

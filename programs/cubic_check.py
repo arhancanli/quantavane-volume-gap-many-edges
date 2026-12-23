@@ -62,7 +62,7 @@ def least(B): s = singular(B); s = s[s > 1e-9*max(1, s.max())] if len(s) else s;
 # 1. the half-turn
 c = signs(CUBIC); t = tau(c); assert all(t[0, 1, 2, w] == 2 and t[w-3, 3, 4, 5] == t[0, 3, 4, 5] for w in (3, 4, 5))
 turned = {q: v*(-1 if sum(i < 3 for i in q) == 2 else 1) for q, v in t.items()}
-two = {k: 0 for k in itertools.permutations(range(6), 3)}                                                     # the function c of Lemma 21
+two = {k: 0 for k in itertools.permutations(range(6), 3)}                                                     # the function c of Lemma 22
 for i in range(3):
     for y in ((i+1) % 3, (i+1) % 3+3):
         a = (i, i+3, y)
@@ -138,7 +138,7 @@ while n < 1500:
 print("4 Theorem 6: all %d spin sets with 2j <= 6 and Q not 0, up to symmetry (covered %d, open (O1) %d, (O2) %d), and 1500 random ones with differences up to 100;" % (total, cnt["covered"], cnt["O1"], cnt["O2"]))
 print("  part: number of sets, smallest |lambda|/bound: "+", ".join("(%s) %d, %.2f" % (k, tab[k][0], tab[k][1]) for k in ("i", "ii", "iii", "iv", "v", "v'", "vi")))
 assert (total, cnt["covered"], cnt["O1"], cnt["O2"]) == (901, 486, 25, 390)
-# 5. equal weights and the weights 1,2,1 at the spins of Theorem 15
+# 5. equal weights and the weights 1,2,1 at the spins of Theorem 16
 row = []
 for n in range(4, 21):
     P = ((2, 1), (n-1, n-2), (n, n)); assert parts(P)[1] == "O2"
