@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        program: [sign_classes, no_gap_certificates, merging_and_half_turn, proof_checks, second_counts, second_certificates, second_formulas]
+        program: [sign_classes, no_gap_certificates, merging_and_half_turn, proof_checks, second_counts, second_certificates, second_formulas, class52_check, cubic_check]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

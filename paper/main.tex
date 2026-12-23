@@ -13,15 +13,17 @@
 \newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Inv}{\operatorname{Inv}}\newcommand{\HS}{\mathrm{HS}}\newcommand{\jm}{j_{\max}}
 \title{The volume gap in loop quantum gravity\\ at vertices with four to seven edges}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.2, 23 December 2026}
+\date{Preprint, version 1.3, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
 \begin{abstract}
 Does the volume operator of loop quantum gravity have a smallest non-zero eigenvalue? For the Ashtekar--Lewandowski operator the answer depends on the directions in which the edges leave a vertex. We prove: for gauge invariant vertices with five, six or
 seven edges in general position whose tangents do not lie in a half-space, the operator has no smallest non-zero eigenvalue over all spins. For four edges we give a lower bound valid for all spins, which makes uniform the gap found by Brunnemann and Rideout in 2007.
-For tangents in a half-space all sign classes at five to seven edges are decided except those that depend on two open cases: the five-edge class $(2,2,2,0)$ when its common spin is at least $\frac32$, and the cubic vertex, which we show to be unitarily equivalent to a class in general
-position. The undecided classes are one at five edges, three (of 31) at six and five (of 365) at seven. For every number of edges from five on there are vertices in general position with a gap and others without one. This last statement and the bound for four edges are also proved in Lean~4.
+For tangents in a half-space all sign classes at five to seven edges are decided except those that depend on two open cases. The first is the five-edge class $(2,2,2,0)$. There we prove a gap when the common spin is $\frac12$ or $1$, and a lower bound that grows linearly with the common spin when one of the other four spins is $\frac12$ and in three further cases.
+It is open for common spin at least $\frac32$ with the other four spins at least $1$, outside these cases. The second is the cubic vertex, which we show to be unitarily equivalent to a class in general position. There we prove a gap for several families of spins, among them equal spins on each axis, and two spins $\frac12$ on one axis with the other four arbitrary.
+Two sets of spins, stated explicitly, remain open. The undecided classes are one at five edges, three (of 31) at six and five (of 365) at seven.
+For every number of edges from five on there are vertices in general position with a gap and others without one. This last statement and the bound for four edges are also proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -38,9 +40,10 @@ four edges are in \cite{BH1,BH2}, and a recent review \cite{Rev} describes the s
 closely related operators.
 
 \textbf{What is new.} (i) No gap at five, six and seven edges outside a half-space, with explicit spins for each class of signs. (ii) A gap for four edges with an explicit bound uniform in all spins. (iii) For tangents in a half-space a decision for all classes but the nine named below. (iv) The equivalence of the cubic vertex
-with one of the undecided classes, by an explicit unitary operator. (v) The gap in the open classes for some infinite families of spins.
+with one of the undecided classes, by an explicit unitary operator. (v) In the undecided class at five edges a gap when the common spin is $\frac12$ or $1$, and a lower bound linear in the common spin for further families of spins, among them all those with a spin $\frac12$ on one of the other four edges. (vi) At the cubic vertex a gap with explicit bounds for several families of spins: equal spins on each axis, two spins $\frac12$ on one axis and any spins on the others, and further ones.
+The proof uses the same factorisation as for the class at five edges: a diagonal matrix of gamma functions, times a matrix with integer eigenvalues, cut to the triangle inequalities.
 
-\textbf{What is not claimed.} The list is not complete: the class $5.2$ at five edges, $6.7$, $6.9$, $6.14$ at six, $7.11$, $7.16$, $7.20$, $7.30$, $7.81$ at seven (names as in Section 2), and the cubic vertex are undecided. Nothing is said about eight or more edges beyond Corollary \ref{all}, about vertices that are not in general position (except the cubic one),
+\textbf{What is not claimed.} The list is not complete: the class $5.2$ at five edges, $6.7$, $6.9$, $6.14$ at six, $7.11$, $7.16$, $7.20$, $7.30$, $7.81$ at seven (names as in Section 2), and the cubic vertex are undecided. In class $5.2$ this means the spins that Theorem \ref{half} leaves open. At the cubic vertex and in class $6.14$ it means the two sets of spins (O1) and (O2) that are described after Theorem \ref{cubgen}. Nothing is said about eight or more edges beyond Corollary \ref{all}, about vertices that are not in general position (except the cubic one),
 about other volume operators \cite{RS}, or about states that solve the dynamics. All vertices are gauge invariant with all spins at least $\frac12$.
 
 \section{Setting and results}
@@ -60,12 +63,14 @@ $5.0,\dots,5.3$ are $\sigma=(0,0,0,0),(2,0,0,0),(2,2,2,0),(4,2,2,0)$.
 \begin{theorem}\label{count} The numbers of classes in general position are
 \begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{ccccccccl}
 edges & sign vectors & orbits & classes & $Q=0$ & gap & no gap & \multicolumn{2}{l}{undecided}\\\hline
-5 & 384 & 4 & 4 & 1 & 1 & 1 & 1 & $5.2$\\
+5 & 384 & 4 & 4 & 1 & 1 & 1 & 1 & $5.2$ (see Theorem \ref{half})\\
 6 & 23808 & 32 & 31 & 1 & 2 & 25 & 3 & $6.7,\,6.9,\,6.14$\\
 7 & 3486720 & 381 & 365 & 1 & 3 & 356 & 5 & $7.11,\,7.16,\,7.20,\,7.30,\,7.81$
 \end{tabular}\end{center}
 Each of $6.7,6.9,7.11,7.16,7.20,7.30$ has a gap if and only if $5.2$ has one. $6.14$ has a gap if and only if the cubic vertex has one, and $7.81$ if and only if both $5.2$ and the cubic vertex have one. The undecided classes have tangents in a half-space.
 \end{theorem}
+In class $5.2$ the question is open only for the spins with $J\ge\frac32$ on the common edge and spins $\ge1$ on the other four, outside the cases (a), (b), (c) of Theorem \ref{half}. At the cubic vertex it is open only for the sets of spins (O1) and (O2) described after Theorem \ref{cubgen}.
+
 The numbers of sign vectors agree with \cite{BR2}. In \cite{BR3} the orbits are counted under numbering alone, without the global sign; this gives $4$, $41$ and $706$. The $39$ and $673$ $\sigma$-configurations listed there are the different vectors $\sigma$ of one chosen representative of each orbit; some of these still differ only by a numbering.
 
 \begin{theorem}[four edges]\label{four} Let $T=\dim\Inv(j_1,\dots,j_4)\ge2$, $L=\min(j_1+j_2,j_3+j_4)+1$, $H_m=1+\frac12+\dots+\frac1m$. Every non-zero eigenvalue $\lambda$ of $\J_1\cdot(\J_2\times\J_3)$ satisfies
@@ -73,12 +78,48 @@ The numbers of sign vectors agree with \cite{BR2}. In \cite{BR3} the orbits are 
 \end{theorem}
 At a four-valent vertex $Q=\pm2$ or $\pm4$ times this operator, or $0$. The last bound grows linearly in $\jm$, like the leading-order bound of \cite{BR2}, whose constant is about $8.5$ times larger, and like the true minimum, which for each $\jm\le9$ is $\frac12\sqrt{\jm(\jm+1)}$.
 
-\begin{theorem}[class 5.2]\label{half} In class $5.2$ let the common edge, the one contained in all four $4$-sets with $\tau\ne0$, have spin $J$. If $J=\frac12$, every non-zero eigenvalue of $Q$ has modulus at least $0.36$. If $J=1$, at least $\frac14$. The other four spins are arbitrary.
+\begin{theorem}[class 5.2]\label{half} In class $5.2$ let $1$ be the common edge, the one contained in all four $4$-sets with $\tau\ne0$, and let $J$ be its spin. The other four edges have a cyclic order, unique up to reversal, such that $\tau(a,b,c,1)$ is the same number for any three of them $a,b,c$ taken in this order. Let $j_2,j_3,j_4,j_5$ be their
+spins, in this order, and let $\lambda$ be a non-zero eigenvalue of $Q$.
+\begin{enumerate}\itemsep1pt
+\item[(i)] If $J=\frac12$, then $|\lambda|\ge0.36$. If $J=1$, then $|\lambda|\ge\frac14$. The other four spins are arbitrary.
+\item[(ii)] $|\lambda|\ge\dfrac{2J+1}\pi$ in each of the following cases.
+\begin{enumerate}\itemsep0pt
+\item[(a)] $J$ is an integer, exactly two of $j_2,j_3,j_4,j_5$ are integers, and these two are neighbours in the cyclic order.
+\item[(b)] $J$ is an integer, $j_2+j_3$ and $\min(j_2,j_3)-\min(j_4,j_5)$ are not integers, and $|j_2-j_3|+|j_4-j_5|\ge J$.
+\item[(c)] $\max\bigl(j_2+j_3-|j_4-j_5|,\ j_4+j_5-|j_2-j_3|\bigr)\le J\le|j_2-j_3|+|j_4-j_5|$.
+\end{enumerate}
+In (b) and (c) the pairs $(j_2,j_3),(j_4,j_5)$ may be replaced by $(j_3,j_4),(j_5,j_2)$.
+\item[(iii)] If at least one of $j_2,j_3,j_4,j_5$ is $\frac12$, then $|\lambda|>0.0405\,(J+\frac12)$, for every $J$ and all values of the other three spins.
+\end{enumerate}
 \end{theorem}
+So a family of spins in class $5.2$ whose smallest non-zero eigenvalues tend to $0$ must have, up to finitely many members, $J\ge\frac32$ and $j_2,j_3,j_4,j_5\ge1$, and lie outside the cases (a), (b), (c). Whether there is one is open.
 
 \begin{theorem}[cubic vertex]\label{cub} Let $k$ be the total spin of the three edges of the cubic vertex with tangents $e_x,e_y,e_z$. Conjugation with $(-1)^k$ turns the operator $Q$ of the cubic vertex into that of a vertex of class $6.14$ with the same spins. If the spins are $\frac12,\frac12$ on one axis and $j,j$ and $j',j'$ on the
 others, every non-zero eigenvalue has modulus at least $\sqrt{3n/(2\pi^2)}$, $n=\min(2j,2j')+1$.
 \end{theorem}
+
+\begin{theorem}[cubic vertex, families of spins]\label{cubgen} Let $j_i,j_i'$ be the spins of the two edges on the $i$-th axis of the cubic vertex, $i=1,2,3$. Put $t_i=j_i+j_i'$, $d_i=|j_i-j_i'|$ and $\mu=\sum_i\min(j_i,j_i')$. Let $\lambda$ be a non-zero eigenvalue of $Q$ at this vertex, or at a vertex of class $6.14$ with the same spins as in
+Theorem \ref{cub}. We call a number half-odd if it is half of an odd integer.
+\begin{enumerate}\itemsep1pt
+\item[(i)] \emph{Equal spins on each axis.} If $j_i=j_i'$ for $i=1,2,3$, then $|\lambda|\ge\sqrt2$ if $j_1+j_2+j_3$ is not an integer, and $|\lambda|>1.365$ if it is.
+\item[(ii)] \emph{Two spins $\frac12$ on one axis.} Then $|\lambda|>0.836$. The other four spins are arbitrary.
+\item[(iii)] If on each axis the two spins are both integers or both half-odd, and they are half-odd on one axis or on all three, then $|\lambda|\ge\sqrt2$.
+\item[(iv)] If the two spins on one axis are equal, and on each of the other two axes their difference is an integer, then $|\lambda|>1.365$.
+\item[(v)] Let exactly one of $t_1,t_2,t_3$ be an integer, $t_a$, and let $t_b,t_c$ be the other two. If $t_a\le d_b+d_c$, and $\mu$ is not an integer or $d_a=0$, then $|\lambda|>0.836$. If $t_b\le d_a+d_c$, $t_c\le d_a+d_b$ and $\mu$ is not an integer, then $|\lambda|\ge\frac{\sqrt3}2$.
+\item[(vi)] If $t_1\le d_2+d_3$, $t_2\le d_1+d_3$, $t_3\le d_1+d_2$ and $\mu$ is an integer, then $|\lambda|\ge\sqrt3$.
+\end{enumerate}
+In all these cases also $|\lambda|\ge0.35\,\max(d_1,d_2,d_3)$.
+\end{theorem}
+The sum of the six spins is an integer, since otherwise there are no invariants. So none or two of the $t_i$ are half-odd. Case (i) contains the spins in the second statement of Theorem \ref{cub}. The bound given there grows with the spins, and it is the better one for $\min(2j,2j')\ge13$.
+
+\textbf{What is open at the cubic vertex.} Theorem \ref{cubgen} leaves open exactly the following spins.
+\begin{enumerate}\itemsep1pt
+\item[(O1)] $t_1,t_2,t_3$ and $\mu$ are integers, $d_1,d_2,d_3\ge1$, and at least one $t_i$ is larger than the sum of the other two $d$'s. Example: spins $2,1$ on each axis.
+\item[(O2)] Exactly one of $t_1,t_2,t_3$ is an integer, $t_a$, and with $t_b,t_c$ for the other two and (P) for the condition ``$t_b>d_a+d_c$ or $t_c>d_a+d_b$'' one of the following holds: $\mu$ is not an integer, $t_a>d_b+d_c$ and (P); or $\mu$ is an integer and $t_a>d_b+d_c$; or $\mu$ is an integer, $d_a\ge1$ and (P).
+Example: spins $1,\frac12$ on two axes and $\frac32,\frac32$ on the third.
+\end{enumerate}
+A family of spins at the cubic vertex whose smallest non-zero eigenvalues tend to $0$ must belong to (O1) or (O2), up to finitely many members. Whether there is one is open, so the cubic vertex and class $6.14$ stay undecided. These sets are not small. Up to permutations of the axes and exchange of the two edges on an axis there are $901$ choices of six spins with $2j\le6$ and $Q\ne0$.
+The theorem covers $486$ of them, $25$ belong to (O1) and $390$ to (O2) (\texttt{cubic\_check.py}).
 
 \begin{corollary}[every number of edges]\label{all} For every $N\ge4$ there is an $N$-valent vertex in general position with $Q\ne0$ and a gap, and for every $N\ge5$ there is one with no gap.\end{corollary}
 
@@ -177,10 +218,22 @@ So $\|Qv\|=y_{n-2}\,2^{-(n-3)}\,\frac13\sqrt{n(2n-3)}=2^{2-n}(n-2)(2n-1)\sqrt n$
 For $n=8$ the smallest eigenvalue is $0.0929$ and for $n=20$ it is $3.5\cdot10^{-5}$ (numerical).
 
 \section{The class (2,2,2,0): proof of Theorem \ref{half}}\label{halfsec}
-Let $1$ be the common edge, with spin $J$. The other four can be numbered $2,3,4,5$ so that $Q=\pm2C$ with
+Let $1$ be the common edge, with spin $J$. By \eqref{elim} with $L=1$ the operator depends on the four numbers $\tau(abc1)$, $2\le a<b<c\le5$, which are $\pm2$. Since $\tau(2345)=0$, the definition of $\tau$ gives $\tau(2341)-\tau(2351)+\tau(2451)-\tau(3451)=0$. This equation has six solutions with values $\pm2$. For each of the six cyclic orders of the four edges
+there is one with $\tau(abc1)=2$ for all $a,b,c$ taken in this order, and these six are different. So the four edges can be numbered $2,3,4,5$ along a cyclic order, unique up to reversal, such that $Q=\pm2C$ with
 \[C=\sum_{2\le a<b<c\le5}\J_a\cdot(\J_b\times\J_c)=\J_2\cdot(\J_3\times\M)+\Lv\cdot(\J_4\times\J_5),\qquad\Lv=\J_2+\J_3,\quad\M=\J_4+\J_5 .\]
-In the basis $|l,\kappa\rangle$ of the total spins of $\Lv$ and $\M$ the first term changes $l$ by $\pm1$ and the second $\kappa$; $|l-\kappa|\le J\le l+\kappa$. Put $a=j_2+j_3+1$, $a'=|j_2-j_3|$, $b=j_4+j_5+1$, $b'=|j_4-j_5|$, so that $a'\le l\le a-1$ and $b'\le\kappa\le b-1$, and
+$C$ does not change under the cyclic shift $(2,3,4,5)\to(3,4,5,2)$. In the basis $|l,\kappa\rangle$ of the total spins of $\Lv$ and $\M$ the first term changes $l$ by $\pm1$ and the second $\kappa$; $|l-\kappa|\le J\le l+\kappa$. Put $a=j_2+j_3+1$, $a'=|j_2-j_3|$, $b=j_4+j_5+1$, $b'=|j_4-j_5|$, so that $a'\le l\le a-1$ and $b'\le\kappa\le b-1$, and
 \[G_1(t)=(a^2-t^2)(t^2-a'^2),\qquad G_2(t)=(b^2-t^2)(t^2-b'^2).\]
+Let $R$ be the set of all pairs $(l,\kappa)$, $l=a',a'+1,\dots,a-1$, $\kappa=b',b'+1,\dots,b-1$, and $\Omega$ the set of those with $|l-\kappa|\le J\le l+\kappa$. The basis vectors belong to the elements of $\Omega$, the nodes. Two elements of $R$ are neighbours if they differ by $1$ in one of the two numbers and agree in the other. For a node we write $s=l+\kappa$, $d=l-\kappa$.
+
+\begin{lemma}[non-negative form]\label{hop} The basis vectors can be multiplied by phases such that all matrix elements of $C$ are real and $\ge0$. They are $0$ except between neighbours, and
+\begin{align}\langle l-1,\kappa|C|l,\kappa\rangle^2&=\frac{G_1(l)}{16(4l^2-1)}\,(s-J)(s+J+1)(J+d)(J+1-d),\label{hopl}\\
+\langle l,\kappa-1|C|l,\kappa\rangle^2&=\frac{G_2(\kappa)}{16(4\kappa^2-1)}\,(s-J)(s+J+1)(J-d)(J+1+d).\label{hopk}\end{align}
+\end{lemma}
+\begin{proof} The four spins $j_2,j_3,\kappa,J$ have total spin $0$, and so have $j_4,j_5,l,J$; the second term of $C$ is $\J_4\cdot(\J_5\times\Lv)$. So by Lemma \ref{mel} the moduli are $m(l;j_2j_3|\kappa J)$ and $m(\kappa;j_4j_5|lJ)$. Insert $(\kappa+J+1)^2-l^2=(J+1-d)(s+J+1)$ and $l^2-(\kappa-J)^2=(s-J)(J+d)$ in \eqref{me}, and the same with $l,\kappa$ exchanged and $d$ replaced by $-d$.
+
+\emph{Signs.} By \eqref{comm} the first term of $C$ is $-\frac i4[\Lv^2,\Nv\cdot\M]$ with $\Nv=\J_2-\J_3$. By the formula for the scalar product of two vector operators \cite[(7.1.6) and Table 5]{Ed}, $\langle l-1,\kappa|\Nv\cdot\M|l,\kappa\rangle$ is
+$(-1)^{l+\kappa+J}\left\{{J\atop1}{\kappa\atop l}{l-1\atop\kappa}\right\}$ times the reduced element of $\Nv$ between $l-1$ and $l$, which does not depend on $\kappa$, and that of $\M$ at $\kappa$, which is $\sqrt{\kappa(\kappa+1)(2\kappa+1)}\ge0$; the $6j$-symbol has the sign $(-1)^{l+\kappa+J}$. So the sign of the element does not depend on $\kappa$. In the same way the sign of the elements of the second term does not depend on $l$. All these signs, and the factors $\pm i$, are removed by multiplying $|l,\kappa\rangle$ by a function of $l$
+times a function of $\kappa$.\end{proof}
 
 \subsection{Common spin 1/2}
 Now $|l-\kappa|=\frac12$ and $C$ is a path. By \eqref{me} its bonds are, at the points $t$ of a lattice of step $\frac12$, alternately $A(t)=\frac14\sqrt{G_1(t)}$ with $t=\kappa+\frac12\in a+\mathbb Z$ and $B(t)=\frac14\sqrt{G_2(t)}$ with $t=l+\frac12\in b+\mathbb Z=a+\frac12+\mathbb Z$, and all lattice points strictly between $t_-=\max(a',b')$ and $t_+=\min(a,b)$ occur.
@@ -194,11 +247,9 @@ $u=t-f'\in\{1,\dots,U-1\}$, $U=f-f'$, $F\ge\frac14\sqrt{(f-t)f\,(t-f')t}\ge\frac
 \subsection{Common spin 1}
 Now $l-\kappa\in\{0,\pm1\}$. Write $d_m=|m,m\rangle$, $u_t=|t,t-1\rangle$, $v_t=|t-1,t\rangle$. $C$ maps the span of the $d_m$ to the span of the $u_t,v_t$ and back, so its non-zero eigenvalues are $\pm\lambda$ with $\lambda^2$ an eigenvalue of the form $E(\psi)=\|C\psi\|^2$ on $\psi=\sum_m\psi_md_m$, $m\in I=\{\max(a',b'),\dots,\min(a,b)-1\}$, $m\ne0$.
 
-\emph{Signs.} The matrix elements of $C$ may be taken real and $\ge0$. Indeed by \eqref{comm} the first term of $C$ is $-\frac i4[\Lv^2,\Nv\cdot\M]$ with $\Nv=\J_2-\J_3$. By the formula for the scalar product of two vector operators \cite[(7.1.6) and Table 5]{Ed}, $\langle l-1,\kappa|\Nv\cdot\M|l,\kappa\rangle$ is
-$(-1)^{l+\kappa+J}\left\{{J\atop1}{\kappa\atop l}{l-1\atop\kappa}\right\}$ times the reduced element of $\Nv$ between $l-1$ and $l$, which does not depend on $\kappa$, and that of $\M$ at $\kappa$, which is $\sqrt{\kappa(\kappa+1)(2\kappa+1)}\ge0$; the $6j$-symbol has the sign $(-1)^{l+\kappa+J}$. So the sign of the element does not depend on $\kappa$. In the same way the sign of the elements of the second term does not depend on $l$. All these signs, and the factors $\pm i$, are removed by multiplying $|l,\kappa\rangle$ by a function of $l$
-times a function of $\kappa$.
+By Lemma \ref{hop} we may take the matrix elements of $C$ real and $\ge0$.
 
-\emph{The form.} \eqref{me} gives the squares of the matrix elements
+\emph{The form.} \eqref{hopl} and \eqref{hopk} with $J=1$ give the squares of the matrix elements
 \[\langle u_t|C|d_{t-1}\rangle^2=\tfrac{t-1}{4(2t-1)}G_1(t),\quad\langle u_t|C|d_t\rangle^2=\tfrac{t+1}{4(2t+1)}G_2(t),\]
 and the same with $G_1,G_2$ exchanged for $v_t$. Put $\psi_m=(-1)^{m-\min I}c_m\varphi_m$ with $c_m^2=\frac{2m+1}{m(m+1)}$, and $\varphi_m=0$ for $m\notin I$. Then
 \begin{equation}\label{form}E=\sum_t\frac1{4t}\Bigl[V(t)\,(\varphi_{t-1}^2+\varphi_t^2)+2\sqrt{G_1G_2}(t)\,(\varphi_{t-1}-\varphi_t)^2\Bigr],\qquad V=\bigl(\sqrt{G_1}-\sqrt{G_2}\bigr)^2,\end{equation}
@@ -219,13 +270,124 @@ $\|\psi\|^2\le2\bigl(S+\frac{8}{b'(a+b')}\bigr)E\le\frac{29.2}aE\le14.6\,E$, bec
 
 \emph{Case D: $a=b$, $a'=b'$.} Now $V=0$ and $E=\sum_tg_t(\varphi_t-\varphi_{t-1})^2$. If $a'>0$ the kernel is spanned by $z$, $\varphi\equiv1$, and for $\psi$ orthogonal to $z$, $\|\psi\|^2\le\|\psi-\varphi_{a'}z\|^2\le S\,E$. If $a'=0$ the state $d_0$ does not exist, $\varphi_0=0$, and $\|\psi\|^2\le S\,E$ directly. So $\lambda^2\ge a/6.6>\frac14$.
 
-In all cases $\lambda^2\ge\frac1{64}$, so $|\lambda|\ge\frac18$ for $C$ and $\frac14$ for $Q$.\qed
+In all cases $\lambda^2\ge\frac1{64}$, so $|\lambda|\ge\frac18$ for $C$ and $\frac14$ for $Q$. This proves (i).\qed
 
 \smallskip The smallest values found numerically are $0.5697$ for $J=\frac12$ and $0.9192$ for $J=1$ (eigenvalues of $C$, all $2j\le14$ and random larger spins).
 
+\subsection{A factorisation for every common spin}\label{facsec}
+From here on $J$ is arbitrary and $C$ has the form of Lemma \ref{hop}. For $a'<l<a$ and $b'<\kappa<b$, in steps of $1$ from $a'$ and $b'$, put
+\[x_l=\sqrt{\frac{G_1(l)}{4l^2-1}},\qquad y_\kappa=\sqrt{\frac{G_2(\kappa)}{4\kappa^2-1}}.\]
+Let $X$ be the symmetric matrix on the points $l=a',\dots,a-1$ with zero diagonal, the elements $x_l$ between $l-1$ and $l$, and no others. Let $Y$ be the same on $\kappa=b',\dots,b-1$ with $y_\kappa$, and let $\mathcal Z=X\otimes1+1\otimes Y$, a matrix on $R$. Let $\mathcal Z_\Omega$ be its block with rows and columns in $\Omega$.
+
+\begin{lemma}[factorisation]\label{fac} $C=\frac14D\,\mathcal Z_\Omega\,D$, where $D$ is a diagonal matrix on $\Omega$ with positive elements and $D^2\ge\frac4\pi(J+\frac12)$.\end{lemma}
+\begin{proof} Let $\gamma(x)=\Gamma(x+1)/\Gamma(x+\frac12)$ for $x\ge0$. Then $\gamma(0)=\pi^{-1/2}$ and $\gamma(x)\,\gamma(x-\frac12)=x$ for $x\ge\frac12$. Put $D(l,\kappa)^2=f(s)\,h(d)$ with
+\[f(s)=2\,\gamma\bigl(\tfrac{s-J}2\bigr)\,\gamma\bigl(\tfrac{s+J+1}2\bigr),\qquad h(d)=2\,\gamma\bigl(\tfrac{J+d}2\bigr)\,\gamma\bigl(\tfrac{J-d}2\bigr).\]
+On $\Omega$ all arguments are $\ge0$. For $s-1\ge J$ we get $f(s-1)f(s)=(s-J)(s+J+1)$, and if $d-1$ and $d$ are both in $[-J,J]$, then $h(d-1)h(d)=(J+d)(J+1-d)$; with $d+1$ in place of $d$, $h(d)h(d+1)=(J-d)(J+1+d)$. The neighbours $(l-1,\kappa)$, $(l,\kappa)$ have the values $s-1,s$ and $d-1,d$, and $(l,\kappa-1)$, $(l,\kappa)$ have $s-1,s$ and $d+1,d$. So
+by \eqref{hopl} and \eqref{hopk} the elements of $C$ are $\frac14D\,x_l\,D$ and $\frac14D\,y_\kappa\,D$, with the values of $D$ at the two ends.
+
+The derivative of $\log\gamma$ is $\sum_{n\ge0}\bigl(\frac1{x+n+1/2}-\frac1{x+n+1}\bigr)$. It is positive and decreasing, so $\gamma$ is increasing and $\log\gamma$ is concave. Hence $f(s)\ge f(J)=2\gamma(0)\gamma(J+\frac12)$ for $s\ge J$, and $h(d)\ge h(J)=2\gamma(0)\gamma(J)$ for $|d|\le J$, because the two arguments in $h(d)$ are in $[0,J]$ and have the sum $J$. The product of the two bounds is
+$4\gamma(0)^2\,\gamma(J+\frac12)\,\gamma(J)=\frac4\pi(J+\frac12)$.\end{proof}
+
+\begin{lemma}[spectrum]\label{int} The eigenvalues of $X$ are $2m$ with $m=-j,-j+1,\dots,j$, $j=\min(j_2,j_3)$. Those of $Y$ are $2m'$ with $m'=-j',\dots,j'$, $j'=\min(j_4,j_5)$.\end{lemma}
+\begin{proof} $X$ depends only on $a'$ and on its size $n=a-a'=2j+1$. First let $a'$ be an integer. On the states of $j_2\otimes j_3$ with $L_z=0$ the operator $N_z=J_{2z}-J_{3z}$ is diagonal in the product basis, with the eigenvalues $2m$, $|m|\le j$. In the basis $|l,0\rangle$ of the total spin its diagonal is $0$, by the projection theorem. The number $\nu^-$ in the
+proof of Lemma \ref{mel} is the sum of $|\langle l-1,q|N_a|l,0\rangle|^2$ over $a$ and $q$. By the Wigner--Eckart theorem the part of $N_z$ in it is the same as for the unit vector $\mathbf n$ on the sphere and the spherical harmonics, where the whole sum is $\frac l{2l+1}$ and the part of $n_z$ is $\frac{l^2}{4l^2-1}$. So
+\[|\langle l-1,0|N_z|l,0\rangle|^2=\frac l{2l-1}\,\nu^-=\frac{G_1(l)}{4l^2-1}=x_l^2 ,\]
+and $N_z$ is $X$ up to phases of the basis vectors. Now fix $n$. With $l=a'+i$, $1\le i\le n-1$,
+\[x_l^2=\frac{i\,(n-i)\,(2a'+i)\,(2a'+n+i)}{(2a'+2i-1)(2a'+2i+1)} .\]
+So the coefficients of $\det(t-X)$ are rational functions of $a'$ without poles for $a'\ge0$. For $a'=0,1,2,\dots$ they are those of $\prod_m(t-2m)$, which do not depend on $a'$. So they are equal to these for every real $a'\ge0$. The proof for $Y$ is the same.\end{proof}
+
+So $\mathcal Z$ has the eigenvalues $2m+2m'$. They are integers, and
+\begin{equation}\label{odd}\text{if }\min(j_2,j_3)-\min(j_4,j_5)\text{ is not an integer, they are odd, and }\|\mathcal ZF\|\ge\|F\|\text{ for every }F .\end{equation}
+
+\emph{Two halves.} On $\Omega$ the number $s-J$ is an integer. Let $S$ be the set of the nodes for which it is even and $T$ the set of the others, or the reverse. Neighbours are in different sets. So the non-zero eigenvalues of $C$ are $\pm$ the non-zero singular values of its block $C_{TS}$ with rows in $T$ and columns in $S$, and $C_{TS}=\frac14D_T\mathcal Z_{TS}D_S$ by
+Lemma \ref{fac}. If $A$ and $B$ are invertible, the $k$-th singular value of $AZB$ is at least that of $Z$ divided by $\|A^{-1}\|\,\|B^{-1}\|$, by the minimax principle, and the ranks agree. Hence
+\begin{equation}\label{sv}|\lambda|\ge\frac{J+\frac12}\pi\,\sigma(\mathcal Z_{TS})\quad\text{for every non-zero eigenvalue $\lambda$ of }C,\end{equation}
+where $\sigma(\mathcal Z_{TS})$ is the smallest non-zero singular value. If $S$ or $T$ is empty, $C=0$. Since $\mathcal Z_{ST}$ is the transpose of $\mathcal Z_{TS}$, we may choose which half is called $S$.
+
+\subsection{Proof of (ii)}
+We show $\sigma(\mathcal Z_{TS})\ge1$ in all three cases. Then \eqref{sv} gives $|\lambda|\ge(J+\frac12)/\pi$ for $C$ and $(2J+1)/\pi$ for $Q$. Because of the cyclic shift the bounds hold for the other pairs as well.
+
+Call $S$ \emph{closed} if every neighbour in $R$ of a node of $S$ is in $\Omega$. Extend a function $F$ on $S$ by $0$ to $R$. If $S$ is closed, then $\mathcal ZF$ is $0$ outside $T$, so $\|\mathcal Z_{TS}F\|=\|\mathcal ZF\|$. If moreover \eqref{odd} applies, this is at least $\|F\|$, and $\sigma(\mathcal Z_{TS})\ge1$.
+
+\emph{Case (a).} After a cyclic shift $j_2,j_3$ are integers and $j_4,j_5$ are not, or the reverse. So $l$ and $\kappa$ are integers and \eqref{odd} applies. Let $S$ be the half with $s-J$ odd. There $s\ge J+1$. Also $d=s-2\kappa$ has the parity of $J+1$, so $|d|\le J-1$. A neighbour has $s\ge J$ and $|d|\le J$, so $S$ is closed.
+
+\emph{Case (b).} Now $j_4+j_5$ is not an integer either, $l$ and $\kappa$ are not integers, and \eqref{odd} applies. Let $S$ be the set of the nodes with $d-J$ odd. As $d=s-2\kappa$ and $2\kappa$ is odd, this is the half with $s-J$ even. There $|d|\le J-1$, so a neighbour has $|d|\le J$. A neighbour in $R$ has $s\ge a'+b'\ge J$. So $S$ is closed.
+
+\emph{Case (c).} On $R$ we have $l-\kappa\le a-1-b'\le J$, $\kappa-l\le b-1-a'\le J$ and $l+\kappa\ge a'+b'\ge J$. So $\Omega=R$, and the non-zero singular values of $\mathcal Z_{TS}$ are the moduli of the non-zero eigenvalues of $\mathcal Z$, which are integers.\qed
+
+\subsection{Proof of (iii): reduction to a triangular matrix}
+After a cyclic shift $j_2=\frac12$. Put $p=j_3-\frac12\ge0$. Then $a'=p$ and $a=p+2$, so $l$ is $p$ or $p+1$, and $x_{p+1}^2=(2p+3)(2p+1)/(4(p+1)^2-1)=1$. We call the nodes with $l=p$ and those with $l=p+1$ the two \emph{rails}. Let $K=\{b',\dots,b-1\}$ be the set of all $\kappa$. In $\Omega$ the rail $p$ has the $\kappa\in K$ with $|p-J|\le\kappa\le p+J$, and the rail $p+1$ those with
+$|p+1-J|\le\kappa\le p+1+J$. As $2(p-J)$ is an integer, the two lower limits differ by $1$, except for $p-J=-\frac12$, where both are $\frac12$. The larger one is at most $p+J$, since $J\ge\frac12$.
+
+Let $I$ be the set of the $\kappa\in K$ that occur on both rails. Besides the nodes with $\kappa\in I$ there are at most two others. The \emph{lower extra node} has $\kappa$ equal to the smaller of two different lower limits, and it exists if this number is in $K$. The \emph{upper extra node} is $(p+1,p+J+1)$, and it exists if $p+J+1\in K$. If $I$ is empty, at most one of the two exists, because with both of them $K$ would contain
+all numbers between them; then $\Omega$ has at most one node and $C=0$. From here on let $I=\{c,\dots,e\}$ be not empty.
+\begin{itemize}\itemsep0pt
+\item If the lower extra node exists, its $\kappa$ is $c-1$. If not, then $c=b'$: either the smaller limit is less than $b'$ and the larger one is at most $b'$, or both limits are $\frac12$, and then $\kappa$ is not an integer and $b'\ge\frac12$.
+\item If the upper extra node exists, its $\kappa$ is $e+1$. If not, then $p+J+1>b-1$ and $e=b-1$.
+\end{itemize}
+Along $S$, and along $T$, the rail changes when $\kappa$ grows by $1$. So each $\kappa$ occurs at most once in $S$ and at most once in $T$, every $\kappa\in I$ occurs in both, and functions on $S$ or $T$ are functions of $\kappa$. The element of $\mathcal Z$ between $(p,\kappa)$ and $(p+1,\kappa)$ is $1$, and the one between $\kappa-1$ and $\kappa$ on a rail is $y_\kappa$. So for $\kappa\in T$
+\begin{equation}\label{rail}(\mathcal Z_{TS}F)_\kappa=y_{\kappa+1}F_{\kappa+1}+F_\kappa+y_\kappa F_{\kappa-1},\qquad F=0\text{ where there is no node of }S .\end{equation}
+
+\emph{No extra node.} Then $I=K$ and $\mathcal Z_{TS}=1+Y$. By Lemma \ref{int} its eigenvalues are the integers $1+2m'$, so $\sigma(\mathcal Z_{TS})\ge1$.
+
+\emph{The lower extra node exists.} Let $S$ be the half that does not contain it. $S$ has the $\kappa$ from $c$ to $e'$, where $e'$ is $e$ or $e+1$, and $T$ contains those from $c-1$ to $e$. The rows $c-1,\dots,e'-1$ of \eqref{rail} form a square matrix $A_-$. It is triangular, with the elements $y_c,\dots,y_{e'}>0$ on the diagonal, and $b'+1\le c\le e'\le b-1$.
+
+\emph{Only the upper extra node exists.} Let $S$ be the half that does not contain it. $S$ has the $\kappa$ from $c$ to $e$, and $T$ contains those from $c$ to $e+1$. The rows $c+1,\dots,e+1$ of \eqref{rail} form a square matrix $A_+$. It is triangular, with the elements $y_{c+1},\dots,y_{e+1}>0$ on the diagonal, and $b'\le c\le e\le b-2$.
+
+Leaving out rows does not increase $\|\mathcal Z_{TS}F\|$. So $\sigma(\mathcal Z_{TS})\ge\|A_\pm^{-1}\|^{-1}$ in the last two cases. We shall prove
+\begin{equation}\label{tri}\|A_-^{-1}\|<15.7,\qquad\|A_+^{-1}\|<15.7 .\end{equation}
+Then \eqref{sv} gives $|\lambda|>(J+\frac12)/(15.7\,\pi)$ for $C$, and $2/(15.7\,\pi)>0.0405$ gives the claim for $Q$.
+
+\subsection{Proof of (iii): the inverse}
+Put $\Delta=b^2-b'^2$ and $q_t=\dfrac{t^2-b'^2}{b^2-t^2}$ for $b'<t<b$. Consider the equation
+\begin{equation}\label{rec}y_{\kappa+1}F_{\kappa+1}+F_\kappa+y_\kappa F_{\kappa-1}=0,\qquad b'+1\le\kappa\le b-2,\qquad y_\kappa^2=\frac{(b^2-\kappa^2)(\kappa^2-b'^2)}{(2\kappa-1)(2\kappa+1)} .\end{equation}
+
+\emph{Two explicit solutions.} For $b'\le\kappa\le b-2$ put
+\[\alpha_\kappa=\frac{(\kappa+1)^2-b'^2}{2\kappa+1}>0,\qquad\beta_\kappa=\frac{(\kappa+1)^2-b^2}{2\kappa+1}<0 .\]
+Since $y_\kappa^2/\alpha_{\kappa-1}=(b^2-\kappa^2)/(2\kappa+1)$ and $y_\kappa^2/\beta_{\kappa-1}=-(\kappa^2-b'^2)/(2\kappa+1)$,
+\begin{equation}\label{ric}\beta_\kappa=1-\frac{y_\kappa^2}{\alpha_{\kappa-1}},\qquad\alpha_\kappa=1-\frac{y_\kappa^2}{\beta_{\kappa-1}} .\end{equation}
+Let $U$ and $V$ be the sequences on $K$ with $U_{b'}=V_{b'}=1$ and $U_{\kappa+1}=-(r_\kappa/y_{\kappa+1})U_\kappa$, $V_{\kappa+1}=-(r'_\kappa/y_{\kappa+1})V_\kappa$, where $r_\kappa=\alpha_\kappa$, $r'_\kappa=\beta_\kappa$ for even $\kappa-b'$ and $r_\kappa=\beta_\kappa$, $r'_\kappa=\alpha_\kappa$ for odd $\kappa-b'$. They have no zeros, and both solve \eqref{rec}: the left side for $U$ is
+$U_\kappa(1-r_\kappa-y_\kappa^2/r_{\kappa-1})$, which is $0$ by \eqref{ric}, and the same for $V$. Inserting $y_{\kappa+1}^2$ we get
+\begin{equation}\label{ratio}\Bigl(\frac{U_{\kappa+1}}{U_\kappa}\Bigr)^2=\frac{2\kappa+3}{2\kappa+1}\,q_{\kappa+1}^{\pm1},\qquad\Bigl(\frac{V_{\kappa+1}}{V_\kappa}\Bigr)^2=\frac{2\kappa+3}{2\kappa+1}\,q_{\kappa+1}^{\mp1},\end{equation}
+with the upper sign for even $\kappa-b'$ and the lower sign for odd $\kappa-b'$. The number $w=y_{\kappa+1}(U_{\kappa+1}V_\kappa-U_\kappa V_{\kappa+1})$ does not depend on $\kappa$, by \eqref{rec}. It is equal to $U_\kappa V_\kappa(r'_\kappa-r_\kappa)$, and $|\alpha_\kappa-\beta_\kappa|=\Delta/(2\kappa+1)$. So $|w|=|U_\kappa V_\kappa|\,\Delta/(2\kappa+1)$ for $b'\le\kappa\le b-2$, and by \eqref{ratio} also for $\kappa=b-1$.
+
+\emph{The elements of the inverse.} For $b'\le i\le\kappa\le b-1$ put $g(\kappa,i)=(U_\kappa V_i-U_iV_\kappa)/w$. Then $g(i,i)=0$ and $y_{i+1}\,g(i+1,i)=1$. As a function of $\kappa$ and as a function of $i$, $g$ is a combination of $U$ and $V$ and solves \eqref{rec}. It follows that
+\[A_-F=\eta:\quad F_\kappa=\sum_{c-1\le i<\kappa}g(\kappa,i)\,\eta_i,\qquad\qquad A_+F=\eta:\quad F_\kappa=\sum_{\kappa<i\le e+1}g(i,\kappa)\,\eta_i .\]
+Indeed, in the row $\kappa$ of $A_-F$ the coefficient of $\eta_\kappa$ is $y_{\kappa+1}\,g(\kappa+1,\kappa)=1$, and that of $\eta_i$, $c-1\le i<\kappa$, is the left side of \eqref{rec} for $g(\cdot,i)$ at $\kappa$, where $b'+1\le\kappa\le b-2$. In the row $\kappa$ of $A_+F$ the coefficient of $\eta_\kappa$ is $y_\kappa\,g(\kappa,\kappa-1)=1$, and that of $\eta_i$, $\kappa<i\le e+1$, is the left side
+of \eqref{rec} for $g(i,\cdot)$ at $\kappa$, again with $b'+1\le\kappa\le b-2$.
+
+For $i<\kappa$ let $\rho=q_{i+1}\,q_{i+2}^{-1}\,q_{i+3}\cdots q_\kappa^{\pm1}$, with alternating exponents. By \eqref{ratio} the numbers $|U_\kappa/U_i|$ and $|V_\kappa/V_i|$ are $\bigl(\frac{2\kappa+1}{2i+1}\bigr)^{1/2}\rho^{1/2}$ and $\bigl(\frac{2\kappa+1}{2i+1}\bigr)^{1/2}\rho^{-1/2}$, in some order. With $|w|=|U_iV_i|\,\Delta/(2i+1)$ this gives
+\begin{equation}\label{green}|g(\kappa,i)|\le\frac{\sqrt{(2\kappa+1)(2i+1)}}{\Delta}\,\bigl(\rho^{1/2}+\rho^{-1/2}\bigr).\end{equation}
+
+\subsection{Proof of (iii): the bound (\ref{tri})}
+\emph{The alternating product.} $q_t$ increases with $t$. For $b'+2\le t\le b-2$
+\[\frac{q_{t-1}q_{t+1}}{q_t^2}=\frac{\bigl(1-(t-b')^{-2}\bigr)\bigl(1-(t+b')^{-2}\bigr)}{\bigl(1-(b-t)^{-2}\bigr)\bigl(1-(b+t)^{-2}\bigr)} .\]
+Put $u=i+1$, and let $\Pi$ be the product of these numbers over $t=u+1,u+3,u+5,\dots$ with $t<\kappa$. The numbers $t-b'$, $t+b'$, $b-t$ and $b+t$ are all at least $2$ and move in steps of $2$. As $\prod_{n\ge1}(1-(2n)^{-2})=\frac2\pi$, we have $(\frac2\pi)^2\le\Pi\le(\frac\pi2)^2$.
+
+If the number $\kappa-i$ of factors of $\rho$ is odd, then $\rho^2=q_u\,q_\kappa\,\Pi$ and
+\[\rho^{1/2}+\rho^{-1/2}\le\sqrt{\tfrac\pi2}\,\bigl((q_uq_\kappa)^{1/4}+(q_uq_\kappa)^{-1/4}\bigr).\]
+If it is even, then $\rho^2=\dfrac{q_u}{q_\kappa}\,\theta\,\Pi$ with
+\[\theta=\frac{q_{\kappa-1}}{q_\kappa}=\frac{(\kappa-1-b')(\kappa-1+b')(b-\kappa)(b+\kappa)}{(\kappa-b')(\kappa+b')(b-\kappa+1)(b+\kappa-1)} .\]
+Here $\kappa-b'\ge2$ and $b-\kappa\ge1$, so $\frac18\le\theta\le1$ and
+\[\rho^{1/2}+\rho^{-1/2}\le\sqrt{\tfrac\pi2}\,\bigl((q_u/q_\kappa)^{1/4}+8^{1/4}(q_\kappa/q_u)^{1/4}\bigr).\]
+In both cases, with $C_1=8^{1/4}\sqrt{\pi/2}<2.108$,
+\[\rho^{1/2}+\rho^{-1/2}\le C_1\,\bigl(q_u^{1/4}+q_u^{-1/4}\bigr)\bigl(q_\kappa^{1/4}+q_\kappa^{-1/4}\bigr).\]
+
+\emph{The norm.} Put $\omega_t=\frac{2t+1}{\Delta}\bigl(q_t^{1/4}+q_t^{-1/4}\bigr)^2$ for $t=b'+1,\dots,b-1$. As $2i+1<2u+1$, \eqref{green} gives $|g(\kappa,i)|\le C_1\sqrt{\omega_\kappa\,\omega_{i+1}}$, where $\kappa$ and $i+1$ are both in the range of $t$. So
+\[\|A_\pm^{-1}\|\le\|A_\pm^{-1}\|_{\HS}\le C_1\sum_{t=b'+1}^{b-1}\omega_t .\]
+Now $q_t^{1/2}+q_t^{-1/2}=\Delta/\sqrt{(t^2-b'^2)(b^2-t^2)}$, hence
+\[\omega_t=\frac{2t+1}{\sqrt{(t^2-b'^2)(b^2-t^2)}}+\frac{2(2t+1)}{\Delta} .\]
+The second terms have the sum $2(b^2-(b'+1)^2)/\Delta\le2$. For the first ones use $t^2-b'^2\ge(t-b')\,t$ and $b^2-t^2\ge(b-t)(2t+1)$. With $n=b-b'$ and $t=b'+i$, and since $t\ge1$, the first term is at most
+$\sqrt{(2t+1)/t}\,/\sqrt{i(n-i)}\le\sqrt3/\sqrt{i(n-i)}$. The function $(x(n-x))^{-1/2}$ is convex, so
+\[\sum_{i=1}^{n-1}\frac1{\sqrt{i(n-i)}}\le\int_{1/2}^{n-1/2}\frac{dx}{\sqrt{x(n-x)}}<\pi .\]
+Together $\|A_\pm^{-1}\|<2.108\,(\sqrt3\,\pi+2)<15.7$. This is \eqref{tri}, and Theorem \ref{half} is proved.\qed
+
+\smallskip The bounds in (ii) and (iii) are far from sharp. Over all $j_2,\dots,j_5$ with $2j\le9$ the smallest non-zero $|\lambda|$ of $Q$ is $1.139$, $1.838$, $1.869$, $2.635$, $3.203$, $3.970$, $4.610$, $5.243$, $5.871$, $6.497$ for $2J=1,\dots,10$ (numerical, \texttt{class52\_check.py}). Except for $2J=5$ one of the four spins is $\frac12$ at the minimum.
+
 \begin{remark}[The two classes at five edges] In class $5.3$ the weights of the two terms of $Q$ are $4$ and $2$ instead of $2$ and $2$. Then $4G_2-G_1$ has degree two in $t^2$, two crossings are possible, and between them the exponential decay of \cite{P1} takes place. Up to a factor, $C$ is the first coefficient after the total spin in the spin-$\frac12$ transfer matrix of a periodic chain with the four spins $j_2,\dots,j_5$.\end{remark}
 
-\section{The cubic vertex: proof of Theorem \ref{cub}}
+\section{The cubic vertex: proof of Theorems \ref{cub} and \ref{cubgen}}\label{cubicsec}
+\subsection{Proof of Theorem \ref{cub}}
 \begin{lemma}[half-turn]\label{turn} Let six edges be split into $S=\{1,2,3\}$ and $S'=\{4,5,6\}$ such that $\tau(1,2,3,w)$ is the same number for all $w\in S'$ and $\tau(w,4,5,6)$ is the same for all $w\in S$. Let $k$ be the total spin of $\K=\J_1+\J_2+\J_3$ and $U=(-1)^{k-k_0}$, $k_0$ its least value. Then $UQU^{-1}$ is the operator obtained by changing the
 sign of $\tau$ on the nine $4$-sets with two elements in $S$ and two in $S'$.\end{lemma}
 \begin{proof} Let $X=\J_1\cdot(\J_2\times\J_3)$, $X'=\J_4\cdot(\J_5\times\J_6)$, $\tau(1,2,3,w)=s$, $\tau(w,4,5,6)=s'$. Then $Q=sX-s'X'+D$, where $D$ has the coefficients $\epsilon$ except that those of $X$ and $X'$ are $e=\epsilon(123)-s$ and $e'=\epsilon(456)+s'$. The function $\tau_D$ of $D$ is $0$ on the $4$-sets with three elements in $S$ or in $S'$,
@@ -247,6 +409,110 @@ bonds are
 $n_1=2j+1$, $n_2=2j'+1$, the last by the proof of Lemma \ref{mel}. So $Q$ is the union of the two paths $s_0t_1s_2t_3\dots$ and $s_1t_2s_3\dots$, each beginning with a bond of the first kind. $q_l$ decreases with $l$, so the ratios (second kind)/(first kind) at the same $l$, $\frac l{l+1}\frac{q_{l+1}}{q_l}$, are less than $1$, and \eqref{inv} gives
 $|(B^{-1})_{ik}|\le1/q_{l}$ with $l$ the index of the $k$-th bond of the first kind. With $q_l\ge\frac12(n^2-l^2)\ge\frac12n(n-l)$ we get $\|B^{-1}\|_{\HS}^2\le\sum_l\frac{4n}{n^2(n-l)^2}\le\frac{2\pi^2}{3n}$. From a path with an odd number of nodes delete the last one.\qed
 
+\subsection{A factorisation with three coordinates}\label{cubfacsec}
+The method of Section \ref{facsec} also works with three coordinates in place of two. The edges are numbered as in the last proof: the $i$-th axis has the edges $i$ and $i+3$, with the spins $j_i$ and $j_i'=j_{i+3}$, $i=1,2,3$. Indices of axes are taken modulo $3$. Put
+\[\Lv_i=\J_i+\J_{i+3},\qquad Q_i=(\J_i\times\J_{i+3})\cdot\Lv_{i+1}\qquad(i=1,2,3).\]
+
+\begin{lemma}\label{three} Let $U$ be the operator of Lemma \ref{turn} for $S=\{1,2,3\}$. On the invariants of the cubic vertex $UQU^{-1}=2(Q_1+Q_2+Q_3)$.\end{lemma}
+\begin{proof} Let $s_1=s_2=s_3=1$ and $s_4=s_5=s_6=-1$. For $x\in\{1,4\}$, $y\in\{2,5\}$, $z\in\{3,6\}$ we have $\epsilon(xyz)=s_xs_ys_z$, and $\epsilon$ is $0$ if two of the three edges are on the same axis. So $\tau(1,4,y,z)=\epsilon(1yz)-\epsilon(4yz)=2s_ys_z$. By cyclic symmetry $\tau(2,5,z,x)=2s_zs_x$ and $\tau(3,6,x,y)=2s_xs_y$. On the
+three sets that consist of two whole axes $\tau$ is $0$. A set $\{1,4,y,z\}$ has two elements in $S$ if and only if $s_ys_z=-1$, and the same holds for the other two kinds. The conditions of Lemma \ref{turn} were checked in the proof of Theorem \ref{cub}. So $UQU^{-1}$ is the operator that belongs to the function $\tau'$ with $\tau'(1,4,y,z)=\tau'(2,5,z,x)=\tau'(3,6,x,y)=2$ for all $x,y,z$ and with the value $0$ on the other three sets.
+
+On the other hand $(\J_1\times\J_4)\cdot\Lv_2=\sum_y\J_1\cdot(\J_4\times\J_y)$. So $2(Q_1+Q_2+Q_3)=\sum_{I<J<K}c(IJK)\,\J_I\cdot(\J_J\times\J_K)$, where $c$ is the alternating function with $c(1,4,y)=c(2,5,z)=c(3,6,x)=2$ for all $x,y,z$, which is $0$ on the other sets of three edges; these are the sets $\{1,4,z\}$, $\{2,5,x\}$, $\{3,6,y\}$ and $\{x,y,z\}$. Equation \eqref{elim} and its derivation hold for
+every alternating function in place of $\epsilon$. So the operator is determined by $\tau_c(IJKL)=c(IJK)-c(IJL)+c(IKL)-c(JKL)$, and
+\begin{align*}\tau_c(1,4,y,z)&=c(14y)-c(14z)+c(1yz)-c(4yz)=2-0+0-0=2,\\ \tau_c(1,4,2,5)&=c(142)-c(145)+c(125)-c(425)=2-2+0-0=0 .\end{align*}
+By cyclic symmetry $\tau_c=\tau'$.\end{proof}
+
+In this section let $R$ be the set of all triples $(l_1,l_2,l_3)$ with $l_i\in\{d_i,d_i+1,\dots,t_i\}$. For such a triple put
+\[\sigma=l_1+l_2+l_3,\qquad k_i=\sigma-2l_i\quad(i=1,2,3).\]
+Then $k_1+k_2+k_3=\sigma$, and the sum of two of the $k_i$ is twice the $l_i$ of the third axis. $\sigma$ is an integer, because the sum of the six spins is one. Let $\Omega$ be the set of the triples in $R$ with $k_1,k_2,k_3\ge0$, which is the triangle inequality. We call them nodes. For each node there is, up to a factor, one common eigenvector in $\Inv$ in which $\Lv_1,\Lv_2,\Lv_3$ have the total spins $l_1,l_2,l_3$, and these vectors form a basis of $\Inv$.
+
+Let $X_i$ be the matrix $X$ of Section \ref{facsec} with the spins $j_i,j_i'$ in place of $j_2,j_3$, acting on the coordinate $l_i$. It has the elements
+\[x_i(l)=\sqrt{\frac{[(t_i+1)^2-l^2]\,[l^2-d_i^2]}{4l^2-1}}\quad\text{between $l-1$ and $l$},\qquad l=d_i+1,\dots,t_i,\]
+and no others. By Lemma \ref{int} its eigenvalues are $2m$ with $m=-\mu_i,-\mu_i+1,\dots,\mu_i$, $\mu_i=\min(j_i,j_i')$, each once. For a matrix on $R$ the index $\Omega$ denotes the block with rows and columns in $\Omega$.
+
+\begin{lemma}[factorisation, three coordinates]\label{cubfac} Let $\gamma(x)=\Gamma(x+1)/\Gamma(x+\frac12)$ as in Lemma \ref{fac}, and let $D$ be the diagonal matrix on $\Omega$ with positive elements and
+\[D(l_1,l_2,l_3)^2=4\,\gamma\bigl(\tfrac{\sigma+1}2\bigr)\,\gamma\bigl(\tfrac{k_1}2\bigr)\,\gamma\bigl(\tfrac{k_2}2\bigr)\,\gamma\bigl(\tfrac{k_3}2\bigr).\]
+For all real $w_1,w_2,w_3$ the operator $w_1Q_1+w_2Q_2+w_3Q_3$ on $\Inv$ is unitarily equivalent to $\frac14D\,(w_1X_1+w_2X_2+w_3X_3)_\Omega\,D$. In particular $Q$ at the cubic vertex is unitarily equivalent to $\frac12D\,\mathcal Z_\Omega\,D$ with $\mathcal Z=X_1+X_2+X_3$.\end{lemma}
+\begin{proof} \emph{Moduli.} $Q_1=\J_1\cdot(\J_4\times\Lv_2)$ commutes with $\Lv_2^2$ and $\Lv_3^2$. For fixed $l_2,l_3$ it is the operator of Lemma \ref{mel} for the four spins $j_1,j_1',l_2,l_3$. So it changes only $l_1$, by $\pm1$, and between $(l_1-1,l_2,l_3)$ and $(l_1,l_2,l_3)$ it has the modulus
+\[m(l_1;j_1j_1'|l_2l_3)=\tfrac14\,x_1(l_1)\sqrt{[(l_2+l_3+1)^2-l_1^2]\,[l_1^2-(l_2-l_3)^2]}=\tfrac14\,x_1(l_1)\sqrt{(\sigma+1)(k_1+1)\,k_2\,k_3},\]
+where $\sigma,k_1,k_2,k_3$ belong to $(l_1,l_2,l_3)$. At $(l_1-1,l_2,l_3)$ these numbers are $\sigma-1$, $k_1+1$, $k_2-1$, $k_3-1$. As $\gamma(x)\gamma(x-\frac12)=x$, the product of $D^2$ at the two nodes is
+\[16\cdot\tfrac{\sigma+1}2\cdot\tfrac{k_1+1}2\cdot\tfrac{k_2}2\cdot\tfrac{k_3}2=(\sigma+1)(k_1+1)\,k_2\,k_3 .\]
+So the modulus is $\frac14D\,x_1(l_1)\,D$ with the values of $D$ at the two ends. By cyclic symmetry the same holds for $Q_2$ and $Q_3$.
+
+\emph{Phases.} Let $|l_iM_i\rangle$ be the states of the pair $i,i+3$ with total spin $l_i$, and let
+\[e(l_1,l_2,l_3)=\sum_{M_1,M_2,M_3}\begin{pmatrix}l_1&l_2&l_3\\M_1&M_2&M_3\end{pmatrix}|l_1M_1\rangle|l_2M_2\rangle|l_3M_3\rangle\]
+be the normalised basis vectors of $\Inv$, with the $3j$-symbols of \cite{Ed}. Put $\Nv_i=\J_i-\J_{i+3}$. The reduced elements of $\Nv_i$ between $l_i-1$ and $l_i$ are not $0$, since $x_i\ne0$. Choose the phases of the multiplets $l_i$ one after the other such that these elements are positive. By \eqref{comm} $Q_1=-\frac i4[\Lv_1^2,\Nv_1\cdot\Lv_2]$, hence
+\[\langle e(l_1-1,l_2,l_3)|Q_1|e(l_1,l_2,l_3)\rangle=\tfrac i2\,l_1\,\langle e(l_1-1,l_2,l_3)|\Nv_1\cdot\Lv_2|e(l_1,l_2,l_3)\rangle .\]
+First take the basis in which $\Lv_1$ and $\Lv_2$ are coupled, in this order, to $l_3$, and the result with $\Lv_3$ to $0$. As in the proof of Lemma \ref{hop}, the element of $\Nv_1\cdot\Lv_2$ is there $(-1)^{l_1+l_2+l_3}\left\{{l_3\atop1}{l_2\atop l_1}{l_1-1\atop l_2}\right\}$ times two reduced elements, which are $\ge0$, and the $6j$-symbol has the sign $(-1)^{l_1+l_2+l_3}$. So the element
+is $\ge0$. By the relation between coupling coefficients and $3j$-symbols this basis is $(-1)^{l_1-l_2+l_3}e(l_1,l_2,l_3)$. The exponent is an integer, and it changes by $1$ with $l_1$. So in the basis $e$ the element of $\Nv_1\cdot\Lv_2$ is $\le0$, and that of $Q_1$ is $-i$ times its modulus.
+
+A $3j$-symbol does not change if its columns are permuted cyclically. So a cyclic permutation of the axes takes the vectors $e$ into each other, and it takes $Q_1$ to $Q_2$ and $Q_3$. Hence the elements of $Q_i$ between $l_i-1$ and $l_i$ are $-i$ times their moduli for $i=1,2,3$, all in the same basis $e$. In the basis $i^{\,\sigma}e(l_1,l_2,l_3)$, where $\sigma$ is an integer, they are equal to their moduli. This proves the
+first claim for all $w_1,w_2,w_3$. The second one follows with Lemma \ref{three} and $w_1=w_2=w_3=2$.\end{proof}
+
+\subsection{Proof of Theorem \ref{cubgen}}
+Two elements of $R$ are neighbours if they differ by $1$ in one coordinate and agree in the other two. Then each of the numbers $\sigma,k_1,k_2,k_3$ also differs by $1$. Let $S$ be the set of the nodes with even $\sigma$ and $T$ the set of the others, or the reverse. $\mathcal Z$ has elements only between neighbours. So by Lemma \ref{cubfac}, as in Section \ref{facsec}, the non-zero eigenvalues of $Q$ are $\pm$ the non-zero singular
+values of $\frac12D_T\mathcal Z_{TS}D_S$. Again $S$ is closed if every neighbour in $R$ of a node of $S$ is in $\Omega$, that is, in $T$.
+
+On the whole of $R$ the matrix $\mathcal Z$ is a sum of three commuting matrices, one for each coordinate. Its eigenvalues are $2(m_1+m_2+m_3)$ with $m_i\in\{-\mu_i,\dots,\mu_i\}$. They are odd integers if $\mu$ is not an integer, and even integers if it is.
+
+\begin{lemma}\label{closed} Let $S$ be closed. Let $D^2\ge\delta>0$ on $S$ and $D^2\ge\delta'>0$ on the set of the neighbours of nodes of $S$. Let $\lambda$ be a non-zero eigenvalue of $Q$.
+\begin{enumerate}\itemsep0pt
+\item[(a)] If $\mu$ is not an integer, then $|\lambda|\ge\frac12\sqrt{\delta\delta'}$.
+\item[(b)] If $\mu$ is an integer, and there is an axis $i$ with $j_i=j_i'$ such that $l_i\ne0$ on $S$, then $|\lambda|\ge c\sqrt{\delta\delta'}$ with $c=(1+\pi^2/3)^{-1/2}>0.4828$.
+\end{enumerate}\end{lemma}
+\begin{proof} Let $\psi$ be a function on $S$, and let $F=D\psi$, extended by $0$ to $R$. As $S$ is closed, $\mathcal ZF$ is $0$ outside the set of the neighbours of $S$. So
+\[\|\tfrac12D_T\mathcal Z_{TS}D_S\psi\|=\tfrac12\|D\,\mathcal ZF\|\ge\tfrac12\sqrt{\delta'}\,\|\mathcal ZF\|,\qquad\|F\|\ge\sqrt\delta\,\|\psi\| .\]
+We show $\|\mathcal ZF\|\ge\|F\|$ in (a) and $\|\mathcal ZF\|\ge2c\,\|F\|$ in (b). Then the norm on the left is at least the stated bound times $\|\psi\|$ for every $\psi$. So every singular value of the block, as a map from the functions on $S$, is at least this bound, and $|\lambda|$ is one of them.
+
+(a) All eigenvalues of $\mathcal Z$ are odd integers.
+
+(b) By symmetry let $i=1$, and let $j=j_1=j_1'$. Then $d_1=0$, $t_1=2j$, $\mu_1=j$. Expand $F$ and $G=\frac12\mathcal ZF$ in products of normalised eigenvectors of $X_2$ and $X_3$ with the eigenvalues $2m_2$ and $2m_3$, and put $M=m_2+m_3$. The components are functions $f$ and $g$ of $l_1\in\{0,1,\dots,2j\}$ with
+\[(\tfrac12X_1+M)f=g,\qquad f(0)=0,\]
+the last because $F$ is $0$ at all triples with $l_1=0$. The number $M-j$ is an integer, because $m_2-\mu_2$, $m_3-\mu_3$, $\mu$ and $2j$ are integers. Let $v_m$, $m=-j,\dots,j$, be the normalised eigenvectors of $\frac12X_1$ with the eigenvalues $m$.
+
+If $|M|>j$, then $|m+M|\ge1$ for all $m$, and $\|f\|\le\|g\|$. If $|M|\le j$, then $-M$ is one of the $m$. Hence $g$ is orthogonal to $v_{-M}$, and
+\[f=f'+\beta\,v_{-M},\qquad f'=\sum_{m\ne-M}\frac{\langle v_m,g\rangle}{m+M}\,v_m,\qquad\|f'\|\le\|g\| .\]
+By the proof of Lemma \ref{int} for $a'=0$, $X_1$ is, up to phases of the basis vectors, the matrix of $J_{1z}-J_{4z}$ on the states $|l,0\rangle$ of $j\otimes j$, and $v_m$ is the product state $|m\rangle|{-m}\rangle$. So $|v_m(0)|$ is the modulus of a coefficient of the singlet, which is $(2j+1)^{-1/2}$ for every $m$. From $f(0)=0$ and Cauchy's inequality
+\[\frac{|\beta|}{\sqrt{2j+1}}=|f'(0)|\le\frac1{\sqrt{2j+1}}\sum_{m\ne-M}\frac{|\langle v_m,g\rangle|}{|m+M|}\le\frac1{\sqrt{2j+1}}\Bigl(2\sum_{r\ge1}\frac1{r^2}\Bigr)^{1/2}\|g\|=\frac1{\sqrt{2j+1}}\,\frac\pi{\sqrt3}\,\|g\| .\]
+So $\|f\|^2=\|f'\|^2+|\beta|^2\le(1+\frac{\pi^2}3)\|g\|^2$ in both cases. The sum over all pairs of eigenvectors gives $\|F\|\le c^{-1}\|\frac12\mathcal ZF\|$.\end{proof}
+
+\emph{Lower bounds for $D$.} $\gamma$ is increasing (proof of Lemma \ref{fac}), and $\sigma=k_1+k_2+k_3$. So $D^2$ increases with each $k_i$. We use $\gamma(x)\gamma(x-\frac12)=x$ and $\gamma(0)=\pi^{-1/2}$ again.
+
+\emph{Case A: $t_1,t_2,t_3$ are integers.} Then all $l_i$ are integers, and $k_1,k_2,k_3$ have the parity of $\sigma$. Let $S$ be the set of the nodes with odd $\sigma$. There all $k_i$ are odd, so $k_i\ge1$, and $l_1,l_2,l_3\ge1$. A neighbour has $k_i\ge0$ for all $i$. So $S$ is closed. On $S$, $D^2\ge4\gamma(2)\gamma(\frac12)^3$. At a neighbour the $k_i$ are even and not all $0$, because at least one of them has increased by
+$1$. So there $D^2\ge4\gamma(\frac32)\gamma(1)\gamma(0)^2$. The product of the two bounds is
+\[16\,\bigl[\gamma(2)\gamma(\tfrac32)\bigr]\bigl[\gamma(1)\gamma(\tfrac12)\bigr]\bigl[\gamma(\tfrac12)\gamma(0)\bigr]^2=16\cdot2\cdot1\cdot\tfrac14=8 .\]
+Lemma \ref{closed} gives $|\lambda|\ge\frac12\sqrt8=\sqrt2$ if $\mu$ is not an integer, and $|\lambda|\ge c\sqrt8>1.365$ if $\mu$ is an integer and $d_i=0$ for some $i$.
+
+\emph{Case B: exactly one of the $t_i$ is an integer.} We call it $t_a$ and the others $t_b,t_c$. So $l_a$ is an integer and $l_b,l_c$ are half-odd, $k_a$ has the parity of $\sigma$, and $k_b,k_c$ have the other one. For the nodes with even $\sigma$ we have $k_a\ge0$ and $k_b,k_c\ge1$, for those with odd $\sigma$ we have $k_a\ge1$ and $k_b,k_c\ge0$. So $D^2$ is at least $4\gamma(\frac32)\gamma(0)\gamma(\frac12)^2$ on the first half and at least
+$4\gamma(1)\gamma(\frac12)\gamma(0)^2$ on the second. The product is
+\[16\,\bigl[\gamma(\tfrac32)\gamma(1)\bigr]\bigl[\gamma(\tfrac12)\gamma(0)\bigr]^3=16\cdot\tfrac32\cdot\tfrac18=3 .\]
+
+B1. Let $t_a\le d_b+d_c$, and let $S$ be the half with even $\sigma$. At a neighbour of a node of $S$ we have $k_b,k_c\ge0$ and $k_a\ge-1$. If $k_a=-1$, then $l_a=l_b+l_c+1\ge d_b+d_c+1>t_a$, so this triple is not in $R$. So $S$ is closed. On $S$, $l_a=\frac12(k_b+k_c)\ge1$. Lemma \ref{closed} gives $|\lambda|\ge\frac{\sqrt3}2$ if $\mu$ is not an integer, and $|\lambda|\ge c\sqrt3>0.836$ if $\mu$ is an integer and $d_a=0$.
+
+B2. Let $t_b\le d_a+d_c$ and $t_c\le d_a+d_b$, and let $S$ be the half with odd $\sigma$. At a neighbour $k_a\ge0$. If $k_b=-1$, then $l_b=l_a+l_c+1>t_b$, and if $k_c=-1$, then $l_c=l_a+l_b+1>t_c$. Such triples are not in $R$, and $S$ is closed. If $\mu$ is not an integer, Lemma \ref{closed} gives $|\lambda|\ge\frac{\sqrt3}2$.
+
+\emph{Case C: $t_1\le d_2+d_3$, $t_2\le d_1+d_3$, $t_3\le d_1+d_2$, and $\mu$ is an integer.} On $R$ we have $k_1=l_2+l_3-l_1\ge d_2+d_3-t_1\ge0$, and the same for $k_2,k_3$. So $\Omega=R$, and the non-zero singular values of $\mathcal Z_{TS}$ are the moduli of the non-zero eigenvalues of $\mathcal Z$, which are even integers. As in \eqref{sv}, with $D^2\ge\delta$ on $S$ and $D^2\ge\delta'$ on $T$, every non-zero eigenvalue has
+$|\lambda|\ge\frac12\sqrt{\delta\delta'}\cdot2$. If exactly one $t_i$ is an integer, $\delta\delta'=3$ by case B. If all are integers, the bounds of case A hold on the two whole halves, since a node with $k_1=k_2=k_3=0$ would have $l_i=0$, hence $d_i=0$ and $t_i\le0$ for all $i$; so $\delta\delta'=8$. In both cases $|\lambda|\ge\sqrt3$.
+
+\emph{The six statements.} In (iii) the $t_i$ are integers and $\mu$ is not, since the number of half-odd terms in $\mu$ is odd. In (iv) the $t_i$ are integers and one $d_i$ is $0$. Both are in case A. In (i) $d_i=0$, $t_i=2j_i$ and $\mu=j_1+j_2+j_3$, which is case A too. In (ii) let the spins $\frac12,\frac12$ be on the axis $1$, so $d_1=0$ and $t_1=1$. If $t_2,t_3$ are integers, this is case A. If not, then $d_2$ and $d_3$ are half-odd, so
+$t_1=1\le d_2+d_3$, and case B1 with $a=1$ gives the bound. (v) is B1 and B2, and (vi) is case C.
+
+\emph{Growth.} Since $\gamma$ is increasing, $\gamma(x)^2\ge\gamma(x)\gamma(x-\frac12)=x$ for $x\ge\frac12$, and $\gamma(0)^2\ge0$. So $\gamma(\frac{\sigma+1}2)\ge\sqrt{\sigma/2}$. The largest $k_i$ is at least $\sigma/3$, so for it $\gamma(\frac{k_i}2)\ge\sqrt{\sigma/6}$. The other two factors are at least $\gamma(0)=\pi^{-1/2}$. On $\Omega$ this gives
+\[D^2\ge\frac4\pi\sqrt{\frac\sigma2}\,\sqrt{\frac\sigma6}=\frac{2\sigma}{\sqrt3\,\pi}\ge0.367\,\sigma,\qquad\sigma\ge2\max_il_i\ge2\max_id_i .\]
+So in the cases A, B and C we may also take $\delta=\delta'=0.734\max_id_i$ if this is not $0$. The smallest factor in front of $\sqrt{\delta\delta'}$ is $c$, hence $|\lambda|\ge0.4828\cdot0.734\,\max_id_i\ge0.35\max_id_i$.\qed
+
+\smallskip The bounds are not sharp. The smallest non-zero $|\lambda|$ over all choices of six spins whose largest is $j$ is $2.449$, $1.220$, $1.436$, $1.708$, $1.963$, $2.207$ for $2j=1,\dots,6$ (numerical, \texttt{cubic\_check.py}). The value $1.220$ belongs to the spins $\frac12,\frac12$ on one axis and $1,\frac12$ on the other two, which are in case (ii). For $2j=3,\dots,6$ the minimum is at $1,\frac12$ on the first axis,
+$j-\frac12,j-1$ on the second and $j,j$ on the third, which is in (O2).
+
+\begin{remark}[The weights, and class 6.26]\label{weights} The operator of class $6.26$, whose smallest eigenvalue decays exponentially by Theorem \ref{exp}, has the same factorisation with the weights $1,2,1$ in place of equal weights. To see this take the edges $1,3$ as the first pair, $2,4$ as the second and $5,6$ as the third. On the invariants $\M=-\K-\Lv$, and with $\J_5\times\J_5=i\J_5$ and $\K\times\K=i\K$
+\[(\J_5\times\J_6)\cdot\K=(\J_5\times\M)\cdot\K-i\,\J_5\cdot\K=\K\cdot(\Lv\times\J_5),\]
+while $(\J_2\times\J_4)\cdot\K=-(\J_2\times\J_4)\cdot\M$ because $(\J_2\times\J_4)\cdot\Lv=0$. So the operator in the proof of Theorem \ref{exp} is $2Q_1-4Q_2-2Q_3$ for these pairs. A sign of a weight $w_i$ is removed by the factor $(-1)^{l_i-d_i}$ on the basis vectors. By Lemma \ref{cubfac} the operator is unitarily equivalent to $\frac12D\,(X_1+2X_2+X_3)_\Omega\,D$, with the matrices $D,X_i$ and the set $\Omega$ of the cubic
+vertex with the spins $j_1,j_3$ on the first axis, $j_2,j_4$ on the second and $j_5,j_6$ on the third.
+
+At the spins of Theorem \ref{exp} with even $n$ the first axis has the spins $\frac12,1$, the second $\frac{n-2}2,\frac{n-1}2$, the third $\frac n2,\frac n2$. There $2m_1$ is odd and $2m_2,2m_3$ are even, so all eigenvalues of $X_1+X_2+X_3$ and all those of $X_1+2X_2+X_3$ are odd integers. So the two operators have the same $D$ and the same $\Omega$, and in both the matrix in the middle has, before it is cut to $\Omega$, only eigenvalues of modulus at least $1$.
+Nevertheless the smallest eigenvalue in class $6.26$ is exponentially small. So a proof of a gap at the cubic vertex for all spins has to use that the three weights are equal, or at least a property that the weights $1,2,1$ do not have. The factorisation, the integer eigenvalues and the size of $D$ are not enough. At the cubic vertex these spins belong to (O2), since $t_3=n>1=d_1+d_2$ and $t_1=\frac32>\frac12=d_2+d_3$. The smallest $|\lambda|\ne0$ for $n=8,12,20$ is $2.669$, $3.526$, $5.083$ at
+the cubic vertex and $0.093$, $0.0071$, $3.5\cdot10^{-5}$ in class $6.26$ (numerical).\end{remark}
+
 \section{Proof of Theorems \ref{main} and \ref{count} and of Corollary \ref{all}}
 \textbf{The lists.} \texttt{sign\_classes.py} builds all sign vectors on $n+1$ edges from those on $n$ by the three-term Grassmann--Pl\"ucker relations, starting from the $384$ on five edges, and sorts them into orbits and classes. Every orbit is realised by the integer tangents in \texttt{classes.json}, so nothing is missing and nothing is superfluous. \texttt{second\_counts.py} confirms the
 numbers by other code.
@@ -265,8 +531,10 @@ in a half-space: no gap for every $N\ge6$. For $N=5$ take class $5.3$.\qed
 
 \section{Open questions}
 \begin{enumerate}\itemsep2pt
-\item Class $5.2$ with common spin $J\ge\frac32$. The numerical results show a smallest eigenvalue that grows with $\jm$. This class decides $6.7,6.9,7.11,7.16,7.20,7.30$.
-\item The cubic vertex, or class $6.14$, for all spins. In the basis of Theorem \ref{exp} the operator of $6.14$ is a sum of three terms with equal weights $2,2,2$, where $6.26$ has $4,2,2$. Together with $5.2$ this decides $7.81$. The numerical results show a growing smallest eigenvalue.
+\item Class $5.2$ with common spin $J\ge\frac32$ and $j_2,j_3,j_4,j_5\ge1$, outside the cases (a), (b), (c) of Theorem \ref{half}. The numerical results show a smallest eigenvalue that grows with $\jm$. This class decides $6.7,6.9,7.11,7.16,7.20,7.30$. By \eqref{sv} it would be enough to show $\sigma(\mathcal Z_{TS})\ge c/(J+\frac12)$ with one constant $c>0$ for all spins.
+The smallest value of $\sigma(\mathcal Z_{TS})$ that we have seen is $0.655$, for $J=\frac{21}2$ and the spins $30,\frac{61}2,\frac{61}2,\frac{61}2$ (numerical).
+\item The cubic vertex, or class $6.14$, for the spins in the sets (O1) and (O2) after Theorem \ref{cubgen}. Together with $5.2$ this decides $7.81$. If $\Omega\ne R$, the proof in Section \ref{cubicsec} needs that one half of the nodes is closed, and also that $\mathcal Z$ is invertible or that two spins on one axis are equal. In (O1) the second condition fails, in (O2) at least one of the two. By Remark \ref{weights} a proof for (O2) cannot
+be one that also holds for the weights $1,2,1$, because with them there is no gap. The numerical results show a growing smallest eigenvalue.
 \item Eight and more edges. Is there a gap only at vertices that merge to four edges, to $5.2$ or to $6.14$?
 \item Other volume operators, for instance that of Rovelli and Smolin \cite{RS}.
 \end{enumerate}
@@ -279,13 +547,13 @@ The following statements are formalised and proved in Lean~4 (version 4.35.0) wi
 \item \texttt{class64}, \texttt{class74}, \texttt{no\_gap\_class74}: the eigenvalues in Theorem \ref{pell} for the classes $6.4$ and $7.4$, which are given there by their $\tau$; \texttt{t74\_gp}, \texttt{t74\_cls}: tangents that realise the second one.
 \item \texttt{gap\_every\_N\_full} and \texttt{no\_gap\_every\_N}: Corollary \ref{all}. For every $N\ge4$ there is a vertex in general position at which all non-zero eigenvalues of $Q$ have modulus at least $\frac1{8\sqrt2}$, and a non-zero eigenvalue occurs with spins $\ge\frac12$. For every $N\ge5$ there is a vertex in general position with volumes in $(0,\delta)$ for every $\delta>0$.
 \end{itemize}
-For $N\ge6$ the vertex without a gap comes from class $6.4$ instead of $6.3$. Not in Lean: Theorem \ref{main} for six and seven edges (for five edges it is proved in Lean in \cite{P1}), Theorem \ref{count}, Lemma \ref{merge}, the first bound of Theorem \ref{four}, Theorems \ref{half}, \ref{cub} and \ref{exp}, and the classes $7.10$ and $7.38$. That the classes $6.4$ and $7.4$ of the tables have the stated $\tau$ is read off from the tables. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
+For $N\ge6$ the vertex without a gap comes from class $6.4$ instead of $6.3$. Not in Lean: Theorem \ref{main} for six and seven edges (for five edges it is proved in Lean in \cite{P1}), Theorem \ref{count}, Lemma \ref{merge}, the first bound of Theorem \ref{four}, Theorem \ref{half} with all its parts, of which (ii) and (iii) are new in version 1.3 of this paper, Theorem \ref{cub}, Theorem \ref{cubgen}, which is also new in version 1.3, Theorem \ref{exp}, and the classes $7.10$ and $7.38$. That the classes $6.4$ and $7.4$ of the tables have the stated $\tau$ is read off from the tables. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
 \end{sloppypar}
 
 \section*{Programs}
 \sloppy
 The programs are at \url{https://github.com/arhancanli/quantavane-volume-gap-many-edges}. Theorems \ref{main} and \ref{count} depend on two finite computations: the list of classes, with the comparison of integers $\tau$ (Lemma \ref{merge} and Theorem \ref{cub}), and the $374$ certificates of Section \ref{large}. Both use exact integers and fractions, and both were done a second time with separately
-written code (the second count identifies orbits by hash values). The other proofs do not depend on programs; their formulas are checked against the operator built from the spin matrices. The statements listed in the previous section are formalised in Lean, the others are not. The first paper, on class $5.3$, is.
+written code (the second count identifies orbits by hash values). The other proofs do not depend on programs; their formulas are checked against the operator built from the spin matrices; for the parts (ii) and (iii) of Theorem \ref{half} this is done by \texttt{class52\_check.py}, for Theorem \ref{cubgen} by \texttt{cubic\_check.py}. The statements listed in the previous section are formalised in Lean, the others are not. The first paper, on class $5.3$, is.
 
 \fussy
 \section*{Use of AI tools}

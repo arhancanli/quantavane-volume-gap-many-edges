@@ -3,7 +3,7 @@ import random, sys
 import numpy as np
 from volume_tools import *
 random.seed(5); data = load(); T = lambda n, i: tau_table(signs(tangents(data[n][i])), n)
-def elem(l, p, q, u, r):                      # matrix element (4) of the paper
+def elem(l, p, q, u, r):                      # matrix element (2) of the paper
     f = ((p+q+1)**2-l*l)*(l*l-(p-q)**2)*((u+r+1)**2-l*l)*(l*l-(u-r)**2); return 0.0 if f <= 1e-12 else math.sqrt(f/(4*l*l-1))/4
 def path(b): return np.sort(np.abs(np.linalg.eigvalsh(np.diag(b, 1)+np.diag(b, -1)))) if len(b) else np.zeros(1)
 def least(w): w = w[w > 1e-7*max(1, w[-1])] if len(w) else w; return float(w[0]) if len(w) else math.inf
