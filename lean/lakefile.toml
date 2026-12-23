@@ -1,0 +1,12 @@
+name = "volumeedges"
+version = "0.1.0"
+defaultTargets = ["QGVol"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "QGVol"
+roots = ["QGVolAlg", "QGVolAll", "QGVolChain", "QGVolGeom", "QGVolGeomB", "QGVolLow", "QGVolMAlg", "QGVolMElem", "QGVolMFinal", "QGVolMGap", "QGVolMGap4", "QGVolMGapN", "QGVolMGapNz", "QGVolMNoGap", "QGVolMPath", "QGVolMPell7", "QGVolMRange", "QGVolMReal", "QGVolMRed", "QGVolMSeven", "QGVolMSq", "QGVolMVec", "QGVolMain", "QGVolMat", "QGVolRep", "QGVolStart", "QGVolStep", "QGVolTri", "QGVolVol"]

@@ -13,7 +13,7 @@
 \newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Inv}{\operatorname{Inv}}\newcommand{\HS}{\mathrm{HS}}\newcommand{\jm}{j_{\max}}
 \title{The volume gap in loop quantum gravity\\ at vertices with four to seven edges}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, December 2026}
+\date{Preprint, version 1.1, 23 December 2026}
 \begin{document}
 \maketitle\sloppy
 
@@ -21,7 +21,7 @@
 Does the volume operator of loop quantum gravity have a smallest non-zero eigenvalue? For the Ashtekar--Lewandowski operator the answer depends on the directions in which the edges leave a vertex. We prove: for gauge invariant vertices with five, six or
 seven edges in general position whose tangents do not lie in a half-space, the operator has no smallest non-zero eigenvalue over all spins. For four edges we give a lower bound valid for all spins, which makes uniform the gap found by Brunnemann and Rideout in 2007.
 For tangents in a half-space all sign classes at five to seven edges are decided except those that depend on two open cases: the five-edge class $(2,2,2,0)$ when its common spin is at least $\frac32$, and the cubic vertex, which we show to be unitarily equivalent to a class in general
-position. The undecided classes are one at five edges, three (of 31) at six and five (of 365) at seven. For every number of edges from five on there are vertices in general position with a gap and others without one.
+position. The undecided classes are one at five edges, three (of 31) at six and five (of 365) at seven. For every number of edges from five on there are vertices in general position with a gap and others without one. This last statement and the bound for four edges are also proved in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -271,10 +271,23 @@ in a half-space: no gap for every $N\ge6$. For $N=5$ take class $5.3$.\qed
 \item Other volume operators, for instance that of Rovelli and Smolin \cite{RS}.
 \end{enumerate}
 
-\section*{Programs}
-The programs are at \url{https://github.com/arhancanli/quantavane-volume-gap-many-edges}. Theorems \ref{main} and \ref{count} depend on two finite computations: the list of classes, with the comparison of integers $\tau$ (Lemma \ref{merge} and Theorem \ref{cub}), and the $374$ certificates of Section \ref{large}. Both use exact integers and fractions, and both were done a second time with separately
-written code (the second count identifies orbits by hash values). The other proofs do not depend on programs; their formulas are checked against the operator built from the spin matrices. The proofs of this paper are not formalised in Lean. The first paper, on class $5.3$, is.
+\section*{Formal proofs in Lean 4}
+\begin{sloppypar}
+The following statements are formalised and proved in Lean~4 (version 4.35.0) with the library Mathlib. Nothing is assumed, and the proofs use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The names are in the name space \texttt{QGVol}, and the definition of the operator is the one of \cite{P1}.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \texttt{four\_edges}: the second and the third bound of Theorem \ref{four}, for all spins; \texttt{four\_half\_value}: at four spins $\frac12$ an eigenvalue of modulus $\frac{\sqrt3}4$ occurs; \texttt{volume\_gap\_four}: at a four-valent vertex in general position every non-zero volume is larger than $\frac12$, in units $\ell_P^3\sqrt{|Z|}=1$.
+\item \texttt{class64}, \texttt{class74}, \texttt{no\_gap\_class74}: the eigenvalues in Theorem \ref{pell} for the classes $6.4$ and $7.4$, which are given there by their $\tau$; \texttt{t74\_gp}, \texttt{t74\_cls}: tangents that realise the second one.
+\item \texttt{gap\_every\_N\_full} and \texttt{no\_gap\_every\_N}: Corollary \ref{all}. For every $N\ge4$ there is a vertex in general position at which all non-zero eigenvalues of $Q$ have modulus at least $\frac1{8\sqrt2}$, and a non-zero eigenvalue occurs with spins $\ge\frac12$. For every $N\ge5$ there is a vertex in general position with volumes in $(0,\delta)$ for every $\delta>0$.
+\end{itemize}
+Not in Lean: Theorems \ref{main} and \ref{count} for six and seven edges, the first bound of Theorem \ref{four}, Theorems \ref{half}, \ref{cub} and \ref{exp}, and the class $7.38$. That the classes $6.4$ and $7.4$ of the tables have the stated $\tau$ is read off from the tables. The files, and a public log of a build from the sources with a replay through Lean's kernel, are in the repository of this paper.
+\end{sloppypar}
 
+\section*{Programs}
+\sloppy
+The programs are at \url{https://github.com/arhancanli/quantavane-volume-gap-many-edges}. Theorems \ref{main} and \ref{count} depend on two finite computations: the list of classes, with the comparison of integers $\tau$ (Lemma \ref{merge} and Theorem \ref{cub}), and the $374$ certificates of Section \ref{large}. Both use exact integers and fractions, and both were done a second time with separately
+written code (the second count identifies orbits by hash values). The other proofs do not depend on programs; their formulas are checked against the operator built from the spin matrices. The statements listed in the previous section are formalised in Lean, the others are not. The first paper, on class $5.3$, is.
+
+\fussy
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
 

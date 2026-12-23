@@ -1,6 +1,6 @@
 # The volume gap in loop quantum gravity at vertices with four to seven edges
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.0: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.1: [`paper/main.pdf`](paper/main.pdf). Partly proved in Lean 4. Not peer reviewed.
 
 In loop quantum gravity the volume of a region of space can take only certain values. Is there a smallest one above zero? The [first paper](https://github.com/arhancanli/quantavane-volume-gap) (version 2.0, proved in Lean 4)
 showed: not for the volume operator of Ashtekar and Lewandowski, because of certain vertices with five edges. This paper asks which vertices have a gap and which do not.
@@ -26,7 +26,18 @@ For five to seven edges and the cubic vertex they have numerical results, correc
 ## Programs
 The lists of classes and the 374 families of spins without a gap are finite computations in exact arithmetic, done twice with separately written code. `programs/README.txt` says how to run them; each ends with `ALL CHECKS PASSED`. The list for seven edges is in `programs/data/table_seven_edges.txt`.
 The workflow [Checks](https://github.com/arhancanli/quantavane-volume-gap-many-edges/actions/workflows/checks.yml) runs all seven programs on a GitHub machine.
-The proofs of this paper are not formalised in Lean.
+
+## Checked by Lean
+Part of the paper is proved in Lean 4 with Mathlib, with nothing assumed and only the three standard axioms (folder `lean`; [public build](https://github.com/arhancanli/quantavane-volume-gap-many-edges/actions/workflows/lean.yml) with a replay through Lean's kernel).
+
+| Statement | Lean name |
+|---|---|
+| four edges: a lower bound for every non-zero eigenvalue, for all spins, linear in each spin | `QGVol.four_edges`, `QGVol.volume_gap_four` |
+| for every number of edges from 4 on, a vertex in general position with a gap, where the operator is not zero | `QGVol.gap_every_N_full` |
+| for every number of edges from 5 on, a vertex in general position without a gap | `QGVol.no_gap_every_N` |
+| the exact small eigenvalues in classes 6.4 and 7.4 | `QGVol.class64`, `QGVol.class74` |
+
+Not in Lean: the theorem that five to seven edges not in a half-space never have a gap (for five edges it is proved in Lean in the first paper), the tables of classes, the class (2,2,2,0) and the cubic vertex. These rest on the proofs in the paper and on the programs.
 
 ## Use of AI
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
