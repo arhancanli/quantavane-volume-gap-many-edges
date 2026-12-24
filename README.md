@@ -1,6 +1,6 @@
 # The volume gap in loop quantum gravity at vertices with four to seven edges
 
-**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.5: [`paper/main.pdf`](paper/main.pdf). Partly proved in Lean 4. Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, December 2026, version 1.6: [`paper/main.pdf`](paper/main.pdf). Partly proved in Lean 4. Not peer reviewed.
 
 In loop quantum gravity the volume of a region of space can take only certain values. Is there a smallest one above zero? For the volume operator of Ashtekar and Lewandowski there is not, because of certain vertices with five edges. John Zachary Fitch proved this in October 2026: [The Volume Gap at Five-Valent Vertices](https://doi.org/10.5281/zenodo.23589734), dated 22 October 2026, public since 23 October 2026.
 Our [first paper](https://github.com/arhancanli/quantavane-volume-gap) has a second proof, checked in Lean 4. This paper asks which vertices with four to seven edges have a gap and which do not.
@@ -11,9 +11,9 @@ We did not find in it: the other classes at six and seven edges, the cubic verte
 **Results.** All for gauge invariant vertices, over all spins from ½ on.
 
 - **Five, six or seven edges in general position, not all pointing into one half of space:** there is no smallest non-zero eigenvalue. For five edges this is due to Fitch.
-- **Four edges:** every non-zero eigenvalue of J₁·(J₂×J₃) is at least (2 j_max + 3)/(48√2) in modulus, for all spins. Fitch has the sharp bound, ½√(j_max(j_max+1)). A second bound of ours, in terms of the number of states, is larger than his for some large spins.
+- **Four edges:** every non-zero eigenvalue of J₁·(J₂×J₃) is at least (2 j_max + 3)/(48√2) in modulus, for all spins. Fitch has the sharp bound, ½√(j_max(j_max+1)). A second bound of ours, in terms of the number of states, is larger than Fitch's for some large spins.
 - **All edges in one half of space:** decided except for nine classes of signs.
-- **The undecided class at five edges (5.2, signs (2,2,2,0)), for part of the spins.** Fitch has a gap for J ≤ 2 and better constants; almost all of the following is contained in his paper. Let J be the spin of the edge common to its signs. Every non-zero eigenvalue of the operator (Q in the paper) is at least 0.36 in modulus for J = ½ and at least ¼ for J = 1, whatever the other four spins are.
+- **The undecided class at five edges (5.2, signs (2,2,2,0)), for part of the spins.** Fitch has a gap for J ≤ 2 and better constants; almost all of the following is contained in Fitch's paper. Let J be the spin of the edge common to its signs. Every non-zero eigenvalue of the operator (Q in the paper) is at least 0.36 in modulus for J = ½ and at least ¼ for J = 1, whatever the other four spins are.
   If one of the other four spins is ½, it is larger than 0.0405 (J + ½), for every J. In three further cases, (a), (b), (c) of Theorem 4 in the paper, it is at least (2J + 1)/π.
 - **The cubic vertex and class 6.14, for many families of spins, but not for all.** Every non-zero eigenvalue is larger than 1.365 in modulus if the two spins on each axis are equal, and larger than 0.836 if one axis has the spins ½, ½, whatever the other four spins are (Theorem 6).
   Theorem 7 (since version 1.4): for every number m there is a gap over all spins for which, on at least two of the three axes, the smaller one of the two spins is at most m.
